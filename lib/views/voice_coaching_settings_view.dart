@@ -7,10 +7,12 @@ class VoiceCoachingSettingsView extends StatefulWidget {
   const VoiceCoachingSettingsView({super.key});
 
   @override
-  State<VoiceCoachingSettingsView> createState() => _VoiceCoachingSettingsViewState();
+  State<VoiceCoachingSettingsView> createState() =>
+      _VoiceCoachingSettingsViewState();
 }
 
-class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> with TickerProviderStateMixin {
+class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView>
+    with TickerProviderStateMixin {
   final VoiceCoachingService _voiceService = VoiceCoachingService();
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
@@ -97,12 +99,12 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  Colors.white.withOpacity(0.12),
-                  Colors.white.withOpacity(0.06),
+                  Colors.white.withValues(alpha: 0.12),
+                  Colors.white.withValues(alpha: 0.06),
                 ],
               ),
               border: Border.all(
-                color: Colors.white.withOpacity(0.15),
+                color: Colors.white.withValues(alpha: 0.15),
                 width: 1,
               ),
             ),
@@ -131,7 +133,7 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
                 Text(
                   'Personalize your workout voice coach',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 14,
                   ),
                 ),
@@ -145,8 +147,8 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF9C27B0).withOpacity(0.2),
-                  const Color(0xFF9C27B0).withOpacity(0.1),
+                  const Color(0xFF9C27B0).withValues(alpha: 0.2),
+                  const Color(0xFF9C27B0).withValues(alpha: 0.1),
                 ],
               ),
             ),
@@ -177,14 +179,14 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               colors: [
-                Colors.white.withOpacity(0.08),
-                Colors.white.withOpacity(0.04),
+                Colors.white.withValues(alpha: 0.08),
+                Colors.white.withValues(alpha: 0.04),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             border: Border.all(
-              color: Colors.white.withOpacity(0.12),
+              color: Colors.white.withValues(alpha: 0.12),
               width: 1,
             ),
           ),
@@ -245,21 +247,24 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
     );
   }
 
-  Widget _buildGenderOption(String label, IconData icon, VoiceGender gender, bool isSelected) {
+  Widget _buildGenderOption(
+      String label, IconData icon, VoiceGender gender, bool isSelected) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         gradient: isSelected
             ? LinearGradient(
                 colors: [
-                  const Color(0xFF9C27B0).withOpacity(0.2),
-                  const Color(0xFF9C27B0).withOpacity(0.1),
+                  const Color(0xFF9C27B0).withValues(alpha: 0.2),
+                  const Color(0xFF9C27B0).withValues(alpha: 0.1),
                 ],
               )
             : null,
-        color: isSelected ? null : Colors.white.withOpacity(0.05),
+        color: isSelected ? null : Colors.white.withValues(alpha: 0.05),
         border: Border.all(
-          color: isSelected ? const Color(0xFF9C27B0) : Colors.white.withOpacity(0.2),
+          color: isSelected
+              ? const Color(0xFF9C27B0)
+              : Colors.white.withValues(alpha: 0.2),
           width: isSelected ? 2 : 1,
         ),
       ),
@@ -272,11 +277,11 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
             await _voiceService.setVoiceGender(gender);
             // Then update UI state
             setState(() {});
-            
+
             // Play a test sample so user can hear the difference immediately
             await Future.delayed(const Duration(milliseconds: 300));
             await _voiceService.testVoice();
-            
+
             // Show feedback
             HapticFeedback.lightImpact();
           },
@@ -294,7 +299,8 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
                 Text(
                   label,
                   style: TextStyle(
-                    color: isSelected ? const Color(0xFF9C27B0) : Colors.white70,
+                    color:
+                        isSelected ? const Color(0xFF9C27B0) : Colors.white70,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -347,28 +353,30 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
         gradient: isSelected
             ? LinearGradient(
                 colors: [
-                  color.withOpacity(0.2),
-                  color.withOpacity(0.1),
+                  color.withValues(alpha: 0.2),
+                  color.withValues(alpha: 0.1),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               )
             : LinearGradient(
                 colors: [
-                  Colors.white.withOpacity(0.08),
-                  Colors.white.withOpacity(0.04),
+                  Colors.white.withValues(alpha: 0.08),
+                  Colors.white.withValues(alpha: 0.04),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
         border: Border.all(
-          color: isSelected ? color.withOpacity(0.5) : Colors.white.withOpacity(0.12),
+          color: isSelected
+              ? color.withValues(alpha: 0.5)
+              : Colors.white.withValues(alpha: 0.12),
           width: isSelected ? 2 : 1,
         ),
         boxShadow: isSelected
             ? [
                 BoxShadow(
-                  color: color.withOpacity(0.3),
+                  color: color.withValues(alpha: 0.3),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -396,11 +404,11 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
-                      colors: [color, color.withOpacity(0.7)],
+                      colors: [color, color.withValues(alpha: 0.7)],
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: color.withOpacity(0.4),
+                        color: color.withValues(alpha: 0.4),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -426,7 +434,7 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
                 Text(
                   styleInfo['description'] as String,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.6),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 11,
                   ),
                   textAlign: TextAlign.center,
@@ -457,14 +465,14 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               colors: [
-                Colors.white.withOpacity(0.08),
-                Colors.white.withOpacity(0.04),
+                Colors.white.withValues(alpha: 0.08),
+                Colors.white.withValues(alpha: 0.04),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             border: Border.all(
-              color: Colors.white.withOpacity(0.12),
+              color: Colors.white.withValues(alpha: 0.12),
               width: 1,
             ),
           ),
@@ -524,7 +532,7 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
               height: 32,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: color.withOpacity(0.2),
+                color: color.withValues(alpha: 0.2),
               ),
               child: Icon(
                 icon,
@@ -547,7 +555,7 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
-                color: color.withOpacity(0.2),
+                color: color.withValues(alpha: 0.2),
               ),
               child: Text(
                 _formatSliderValue(label, value),
@@ -564,9 +572,9 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
         SliderTheme(
           data: SliderTheme.of(context).copyWith(
             activeTrackColor: color,
-            inactiveTrackColor: Colors.white.withOpacity(0.2),
+            inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
             thumbColor: color,
-            overlayColor: color.withOpacity(0.2),
+            overlayColor: color.withValues(alpha: 0.2),
             trackHeight: 4,
             thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
           ),
@@ -602,14 +610,14 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               colors: [
-                Colors.white.withOpacity(0.08),
-                Colors.white.withOpacity(0.04),
+                Colors.white.withValues(alpha: 0.08),
+                Colors.white.withValues(alpha: 0.04),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             border: Border.all(
-              color: Colors.white.withOpacity(0.12),
+              color: Colors.white.withValues(alpha: 0.12),
               width: 1,
             ),
           ),
@@ -664,12 +672,12 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               colors: [
-                const Color(0xFF9C27B0).withOpacity(0.2),
-                const Color(0xFF9C27B0).withOpacity(0.1),
+                const Color(0xFF9C27B0).withValues(alpha: 0.2),
+                const Color(0xFF9C27B0).withValues(alpha: 0.1),
               ],
             ),
             border: Border.all(
-              color: const Color(0xFF9C27B0).withOpacity(0.3),
+              color: const Color(0xFF9C27B0).withValues(alpha: 0.3),
               width: 1,
             ),
           ),
@@ -725,7 +733,7 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
           height: 40,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: color.withOpacity(0.2),
+            color: color.withValues(alpha: 0.2),
           ),
           child: Icon(
             icon,
@@ -749,7 +757,7 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
               Text(
                 subtitle,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 13,
                 ),
               ),
@@ -764,10 +772,10 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
             // Then update UI state
             setState(() {});
           },
-          activeColor: color,
-          activeTrackColor: color.withOpacity(0.3),
-          inactiveThumbColor: Colors.white.withOpacity(0.5),
-          inactiveTrackColor: Colors.white.withOpacity(0.2),
+          activeThumbColor: color,
+          activeTrackColor: color.withValues(alpha: 0.3),
+          inactiveThumbColor: Colors.white.withValues(alpha: 0.5),
+          inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
         ),
       ],
     );
@@ -783,8 +791,8 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
             shape: BoxShape.circle,
             gradient: LinearGradient(
               colors: [
-                const Color(0xFF9C27B0).withOpacity(0.2),
-                const Color(0xFF9C27B0).withOpacity(0.1),
+                const Color(0xFF9C27B0).withValues(alpha: 0.2),
+                const Color(0xFF9C27B0).withValues(alpha: 0.1),
               ],
             ),
           ),
@@ -810,7 +818,7 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
               Text(
                 subtitle,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 13,
                 ),
               ),
@@ -862,22 +870,24 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
         gradient: isSelected
             ? LinearGradient(
                 colors: [
-                  color.withOpacity(0.2),
-                  color.withOpacity(0.1),
+                  color.withValues(alpha: 0.2),
+                  color.withValues(alpha: 0.1),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               )
             : LinearGradient(
                 colors: [
-                  Colors.white.withOpacity(available ? 0.08 : 0.04),
-                  Colors.white.withOpacity(available ? 0.04 : 0.02),
+                  Colors.white.withValues(alpha: available ? 0.08 : 0.04),
+                  Colors.white.withValues(alpha: available ? 0.04 : 0.02),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
         border: Border.all(
-          color: isSelected ? color.withOpacity(0.5) : Colors.white.withOpacity(available ? 0.12 : 0.06),
+          color: isSelected
+              ? color.withValues(alpha: 0.5)
+              : Colors.white.withValues(alpha: available ? 0.12 : 0.06),
           width: isSelected ? 2 : 1,
         ),
       ),
@@ -885,65 +895,74 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          onTap: available ? () async {
-            // Switch TTS provider
-            await _voiceService.setTtsProvider(provider);
-            setState(() {});
-            
-            // Test the new voice immediately
-            await Future.delayed(const Duration(milliseconds: 300));
-            await _voiceService.testVoice();
-            
-            HapticFeedback.lightImpact();
-            
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Voice quality changed to ${providerInfo['name']}! Listen to the difference!'),
-                backgroundColor: color,
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                duration: const Duration(seconds: 3),
-              ),
-            );
-          } : () {
-            // Show unavailable message with helpful hint
-            final String platformHint = kIsWeb 
-                ? 'This feature is not yet fully implemented.'
-                : 'Try running the app in a web browser (Chrome/Safari) for better voice quality!';
-                
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('${providerInfo['name']} is not available on this platform. $platformHint'),
-                backgroundColor: Colors.orange,
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                duration: const Duration(seconds: 4),
-              ),
-            );
-          },
+          onTap: available
+              ? () async {
+                  // Switch TTS provider
+                  await _voiceService.setTtsProvider(provider);
+                  setState(() {});
+
+                  // Test the new voice immediately
+                  await Future.delayed(const Duration(milliseconds: 300));
+                  await _voiceService.testVoice();
+
+                  HapticFeedback.lightImpact();
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                          'Voice quality changed to ${providerInfo['name']}! Listen to the difference!'),
+                      backgroundColor: color,
+                      behavior: SnackBarBehavior.floating,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      duration: const Duration(seconds: 3),
+                    ),
+                  );
+                }
+              : () {
+                  // Show unavailable message with helpful hint
+                  const String platformHint = kIsWeb
+                      ? 'This feature is not yet fully implemented.'
+                      : 'Try running the app in a web browser (Chrome/Safari) for better voice quality!';
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                          '${providerInfo['name']} is not available on this platform. $platformHint'),
+                      backgroundColor: Colors.orange,
+                      behavior: SnackBarBehavior.floating,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      duration: const Duration(seconds: 4),
+                    ),
+                  );
+                },
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: available 
-                          ? LinearGradient(
-                              colors: [color, color.withOpacity(0.7)],
-                            )
-                          : LinearGradient(
-                              colors: [Colors.grey.withOpacity(0.5), Colors.grey.withOpacity(0.3)],
-                            ),
-                    ),
-                    child: Icon(
-                      providerInfo['icon'] as IconData,
-                      color: available ? Colors.white : Colors.grey.shade400,
-                      size: 24,
-                    ),
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: available
+                        ? LinearGradient(
+                            colors: [color, color.withValues(alpha: 0.7)],
+                          )
+                        : LinearGradient(
+                            colors: [
+                              Colors.grey.withValues(alpha: 0.5),
+                              Colors.grey.withValues(alpha: 0.3)
+                            ],
+                          ),
                   ),
+                  child: Icon(
+                    providerInfo['icon'] as IconData,
+                    color: available ? Colors.white : Colors.grey.shade400,
+                    size: 24,
+                  ),
+                ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -953,7 +972,7 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
                       Text(
                         providerInfo['name'] as String,
                         style: TextStyle(
-                          color: available 
+                          color: available
                               ? (isSelected ? color : Colors.white)
                               : Colors.grey,
                           fontSize: 16,
@@ -964,9 +983,9 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
                       Text(
                         providerInfo['description'] as String,
                         style: TextStyle(
-                          color: available 
-                              ? Colors.white.withOpacity(0.7)
-                              : Colors.grey.withOpacity(0.7),
+                          color: available
+                              ? Colors.white.withValues(alpha: 0.7)
+                              : Colors.grey.withValues(alpha: 0.7),
                           fontSize: 12,
                         ),
                       ),
@@ -975,12 +994,13 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
                 ),
                 if (providerInfo['badge'] != null)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
-                      color: available 
-                          ? color.withOpacity(0.2)
-                          : Colors.grey.withOpacity(0.2),
+                      color: available
+                          ? color.withValues(alpha: 0.2)
+                          : Colors.grey.withValues(alpha: 0.2),
                     ),
                     child: Text(
                       providerInfo['badge'] as String,
@@ -1000,8 +1020,8 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
   }
 
   Map<String, dynamic> _getTtsProviderInfo(TtsProvider provider) {
-    final bool isWeb = kIsWeb;
-    
+    const bool isWeb = kIsWeb;
+
     switch (provider) {
       case TtsProvider.device:
         return {
@@ -1015,7 +1035,7 @@ class _VoiceCoachingSettingsViewState extends State<VoiceCoachingSettingsView> w
       case TtsProvider.cloud:
         return {
           'name': isWeb ? 'Web Speech API' : 'Cloud TTS',
-          'description': isWeb 
+          'description': isWeb
               ? 'High-quality browser voices (web only)'
               : 'Premium cloud voices (web only for now)',
           'icon': isWeb ? Icons.web : Icons.cloud_off,

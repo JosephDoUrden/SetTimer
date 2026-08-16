@@ -47,7 +47,9 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
 
   List<PresetModel> get _filteredPresets {
     if (_selectedCategory == 'All') return _presets;
-    return _presets.where((preset) => preset.category == _selectedCategory).toList();
+    return _presets
+        .where((preset) => preset.category == _selectedCategory)
+        .toList();
   }
 
   @override
@@ -71,7 +73,8 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
             children: [
               _buildHeader(),
               if (_isLoading)
-                const Expanded(child: Center(child: CircularProgressIndicator()))
+                const Expanded(
+                    child: Center(child: CircularProgressIndicator()))
               else ...[
                 _buildCategoryFilter(),
                 Expanded(child: _buildPresetGrid()),
@@ -93,9 +96,9 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
             height: 48,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.white.withOpacity(0.1),
+              color: Colors.white.withValues(alpha: 0.1),
               border: Border.all(
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
                 width: 1,
               ),
             ),
@@ -124,7 +127,7 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
                 Text(
                   'Quick start with proven routines',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 14,
                   ),
                 ),
@@ -137,9 +140,9 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
             height: 48,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.blue.withOpacity(0.2),
+              color: Colors.blue.withValues(alpha: 0.2),
               border: Border.all(
-                color: Colors.blue.withOpacity(0.4),
+                color: Colors.blue.withValues(alpha: 0.4),
                 width: 1,
               ),
             ),
@@ -179,14 +182,16 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
                   _selectedCategory = category;
                 });
               },
-              backgroundColor: Colors.white.withOpacity(0.1),
-              selectedColor: const Color(0xFF00D4AA).withOpacity(0.3),
+              backgroundColor: Colors.white.withValues(alpha: 0.1),
+              selectedColor: const Color(0xFF00D4AA).withValues(alpha: 0.3),
               labelStyle: TextStyle(
                 color: isSelected ? const Color(0xFF00D4AA) : Colors.white70,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
               ),
               side: BorderSide(
-                color: isSelected ? const Color(0xFF00D4AA) : Colors.white.withOpacity(0.2),
+                color: isSelected
+                    ? const Color(0xFF00D4AA)
+                    : Colors.white.withValues(alpha: 0.2),
               ),
             ),
           );
@@ -203,7 +208,7 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
         child: Text(
           'No presets found',
           style: TextStyle(
-            color: Colors.white.withOpacity(0.7),
+            color: Colors.white.withValues(alpha: 0.7),
             fontSize: 16,
           ),
         ),
@@ -231,9 +236,9 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white.withValues(alpha: 0.05),
         border: Border.all(
-          color: Colors.white.withOpacity(0.1),
+          color: Colors.white.withValues(alpha: 0.1),
           width: 1,
         ),
       ),
@@ -255,7 +260,8 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
                       height: 40,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        color: _getCategoryColor(preset.category).withOpacity(0.2),
+                        color: _getCategoryColor(preset.category)
+                            .withValues(alpha: 0.2),
                       ),
                       child: Icon(
                         _getCategoryIcon(preset.iconName ?? 'timer'),
@@ -265,10 +271,12 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
                     ),
                     const Spacer(),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
-                        color: _getCategoryColor(preset.category).withOpacity(0.2),
+                        color: _getCategoryColor(preset.category)
+                            .withValues(alpha: 0.2),
                       ),
                       child: Text(
                         preset.category,
@@ -297,7 +305,7 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
                   child: Text(
                     preset.description,
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.6),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 12,
                     ),
                     maxLines: 2,
@@ -324,13 +332,13 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
             Icon(
               Icons.fitness_center,
               size: 12,
-              color: Colors.white.withOpacity(0.5),
+              color: Colors.white.withValues(alpha: 0.5),
             ),
             const SizedBox(width: 4),
             Text(
               '${preset.totalSets} sets',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 11,
               ),
             ),
@@ -342,14 +350,14 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
             Icon(
               Icons.schedule,
               size: 12,
-              color: Colors.white.withOpacity(0.5),
+              color: Colors.white.withValues(alpha: 0.5),
             ),
             const SizedBox(width: 4),
             Expanded(
               child: Text(
                 preset.formattedDuration,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: 11,
                 ),
                 maxLines: 1,
@@ -364,13 +372,13 @@ class _PresetSelectionViewState extends State<PresetSelectionView> {
             Icon(
               Icons.timer,
               size: 12,
-              color: Colors.white.withOpacity(0.5),
+              color: Colors.white.withValues(alpha: 0.5),
             ),
             const SizedBox(width: 4),
             Text(
               preset.estimatedDuration,
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 11,
               ),
             ),

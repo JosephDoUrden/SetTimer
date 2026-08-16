@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../controllers/timer_controller.dart';
 import '../models/timer_model.dart';
@@ -97,8 +96,10 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
           }
 
           final screenSize = MediaQuery.of(context).size;
-          final isSmallScreen = screenSize.height < 700 || screenSize.width < 400;
-          final isVerySmallScreen = screenSize.height < 600 || screenSize.width < 350;
+          final isSmallScreen =
+              screenSize.height < 700 || screenSize.width < 400;
+          final isVerySmallScreen =
+              screenSize.height < 600 || screenSize.width < 350;
 
           // Responsive spacing
           final headerSpacing = isVerySmallScreen
@@ -137,7 +138,8 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
             ),
             child: SafeArea(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: sidePadding, vertical: 12.0),
+                padding: EdgeInsets.symmetric(
+                    horizontal: sidePadding, vertical: 12.0),
                 child: Column(
                   children: [
                     // Header with settings
@@ -197,20 +199,20 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Colors.white.withOpacity(0.08),
-                    Colors.white.withOpacity(0.03),
+                    Colors.white.withValues(alpha: 0.08),
+                    Colors.white.withValues(alpha: 0.03),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.1),
+                  color: Colors.white.withValues(alpha: 0.1),
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.15),
+                    color: Colors.black.withValues(alpha: 0.15),
                     blurRadius: 10,
                     offset: const Offset(0, 2),
                   ),
@@ -230,7 +232,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF00D4AA).withOpacity(0.3),
+                          color: const Color(0xFF00D4AA).withValues(alpha: 0.3),
                           blurRadius: 8,
                           spreadRadius: 0,
                         ),
@@ -269,7 +271,10 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                                 style: TextStyle(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 11,
-                                  color: presetName != null ? const Color(0xFF00D4AA).withOpacity(0.8) : Colors.white.withOpacity(0.6),
+                                  color: presetName != null
+                                      ? const Color(0xFF00D4AA)
+                                          .withValues(alpha: 0.8)
+                                      : Colors.white.withValues(alpha: 0.6),
                                   letterSpacing: 0.1,
                                   height: 1.0,
                                 ),
@@ -292,7 +297,8 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
           const SizedBox(width: 12),
 
           // Action buttons with better spacing
-          _buildHeaderActionButtons(controller, isVerySmallScreen, isSmallScreen),
+          _buildHeaderActionButtons(
+              controller, isVerySmallScreen, isSmallScreen),
         ],
       ),
     );
@@ -312,13 +318,13 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                const Color(0xFFFF6B35).withOpacity(0.3),
-                const Color(0xFFFF8E53).withOpacity(0.2),
+                const Color(0xFFFF6B35).withValues(alpha: 0.3),
+                const Color(0xFFFF8E53).withValues(alpha: 0.2),
               ],
             ),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: const Color(0xFFFF6B35).withOpacity(0.4),
+              color: const Color(0xFFFF6B35).withValues(alpha: 0.4),
               width: 1,
             ),
           ),
@@ -345,7 +351,8 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
     );
   }
 
-  Widget _buildHeaderActionButtons(TimerController controller, bool isVerySmallScreen, bool isSmallScreen) {
+  Widget _buildHeaderActionButtons(
+      TimerController controller, bool isVerySmallScreen, bool isSmallScreen) {
     final buttonSize = isVerySmallScreen ? 40.0 : 44.0;
     final buttonSpacing = isVerySmallScreen ? 8.0 : 10.0;
 
@@ -355,8 +362,8 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         // Quick access - Presets
         _buildModernHeaderButton(
           icon: Icons.library_books_outlined,
-          color: Colors.white.withOpacity(0.06),
-          iconColor: Colors.white.withOpacity(0.8),
+          color: Colors.white.withValues(alpha: 0.06),
+          iconColor: Colors.white.withValues(alpha: 0.8),
           size: buttonSize,
           onPressed: () => Navigator.push(
             context,
@@ -370,7 +377,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         // History
         _buildModernHeaderButton(
           icon: Icons.analytics_outlined,
-          color: const Color(0xFF2196F3).withOpacity(0.12),
+          color: const Color(0xFF2196F3).withValues(alpha: 0.12),
           iconColor: const Color(0xFF2196F3),
           size: buttonSize,
           onPressed: () => Navigator.push(
@@ -385,7 +392,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         // More options menu - consolidated for clean look
         _buildModernHeaderButton(
           icon: Icons.tune_rounded,
-          color: const Color(0xFF00D4AA).withOpacity(0.12),
+          color: const Color(0xFF00D4AA).withValues(alpha: 0.12),
           iconColor: const Color(0xFF00D4AA),
           size: buttonSize,
           onPressed: () => _showQuickActionsMenu(context, controller),
@@ -410,19 +417,21 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         color: color,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: isHighlighted ? const Color(0xFF00D4AA).withOpacity(0.3) : Colors.white.withOpacity(0.12),
+          color: isHighlighted
+              ? const Color(0xFF00D4AA).withValues(alpha: 0.3)
+              : Colors.white.withValues(alpha: 0.12),
           width: 1,
         ),
         boxShadow: [
           if (isHighlighted)
             BoxShadow(
-              color: const Color(0xFF00D4AA).withOpacity(0.2),
+              color: const Color(0xFF00D4AA).withValues(alpha: 0.2),
               blurRadius: 8,
               offset: const Offset(0, 2),
             )
           else
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 4,
               offset: const Offset(0, 1),
             ),
@@ -477,7 +486,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF00FF88).withOpacity(0.5),
+                          color: const Color(0xFF00FF88).withValues(alpha: 0.5),
                           blurRadius: 30,
                           spreadRadius: 10,
                         ),
@@ -510,7 +519,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
             Text(
               'Great job! You completed all sets.',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 16,
               ),
             ),
@@ -572,11 +581,11 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
           height: 70,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: color.withOpacity(isPrimary ? 1.0 : 0.3),
+            color: color.withValues(alpha: isPrimary ? 1.0 : 0.3),
             boxShadow: isPrimary
                 ? [
                     BoxShadow(
-                      color: color.withOpacity(0.4),
+                      color: color.withValues(alpha: 0.4),
                       blurRadius: 20,
                       spreadRadius: 5,
                     ),
@@ -596,7 +605,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         Text(
           label,
           style: TextStyle(
-            color: Colors.white.withOpacity(0.8),
+            color: Colors.white.withValues(alpha: 0.8),
             fontSize: 12,
             fontWeight: FontWeight.w500,
           ),
@@ -608,7 +617,9 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
   Widget _buildProgressSection(TimerModel timer) {
     final screenSize = MediaQuery.of(context).size;
     final isSmallScreen = screenSize.height < 700 || screenSize.width < 400;
-    final primaryColor = timer.isInRestPeriod ? const Color(0xFFFF6B35) : const Color(0xFF00D4AA);
+    final primaryColor = timer.isInRestPeriod
+        ? const Color(0xFFFF6B35)
+        : const Color(0xFF00D4AA);
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -617,19 +628,19 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         borderRadius: BorderRadius.circular(20),
         gradient: LinearGradient(
           colors: [
-            Colors.white.withOpacity(0.06),
-            Colors.white.withOpacity(0.02),
+            Colors.white.withValues(alpha: 0.06),
+            Colors.white.withValues(alpha: 0.02),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         border: Border.all(
-          color: Colors.white.withOpacity(0.1),
+          color: Colors.white.withValues(alpha: 0.1),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -652,12 +663,12 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
-                  color: Colors.white.withOpacity(0.1),
+                  color: Colors.white.withValues(alpha: 0.1),
                 ),
                 child: Text(
                   'of',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.6),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: isSmallScreen ? 13 : 14,
                     fontWeight: FontWeight.w500,
                   ),
@@ -666,7 +677,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
               const SizedBox(width: 12),
               _buildSetCounterBadge(
                 value: timer.totalSets,
-                color: Colors.white.withOpacity(0.8),
+                color: Colors.white.withValues(alpha: 0.8),
                 isActive: false,
                 isSmallScreen: isSmallScreen,
               ),
@@ -685,19 +696,20 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                   Text(
                     'Workout Progress',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha: 0.8),
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.5,
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: primaryColor.withOpacity(0.15),
+                      color: primaryColor.withValues(alpha: 0.15),
                       border: Border.all(
-                        color: primaryColor.withOpacity(0.3),
+                        color: primaryColor.withValues(alpha: 0.3),
                         width: 1,
                       ),
                     ),
@@ -719,8 +731,8 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                   borderRadius: BorderRadius.circular(4),
                   gradient: LinearGradient(
                     colors: [
-                      Colors.white.withOpacity(0.08),
-                      Colors.white.withOpacity(0.05),
+                      Colors.white.withValues(alpha: 0.08),
+                      Colors.white.withValues(alpha: 0.05),
                     ],
                   ),
                 ),
@@ -756,26 +768,28 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         gradient: isActive
             ? LinearGradient(
                 colors: [
-                  color.withOpacity(0.2),
-                  color.withOpacity(0.1),
+                  color.withValues(alpha: 0.2),
+                  color.withValues(alpha: 0.1),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               )
             : LinearGradient(
                 colors: [
-                  Colors.white.withOpacity(0.08),
-                  Colors.white.withOpacity(0.04),
+                  Colors.white.withValues(alpha: 0.08),
+                  Colors.white.withValues(alpha: 0.04),
                 ],
               ),
         border: Border.all(
-          color: isActive ? color.withOpacity(0.4) : Colors.white.withOpacity(0.2),
+          color: isActive
+              ? color.withValues(alpha: 0.4)
+              : Colors.white.withValues(alpha: 0.2),
           width: 1.5,
         ),
         boxShadow: isActive
             ? [
                 BoxShadow(
-                  color: color.withOpacity(0.2),
+                  color: color.withValues(alpha: 0.2),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -796,26 +810,32 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
 
   Widget _buildAnimatedTimerCircle(TimerModel timer) {
     final isRest = timer.isInRestPeriod;
-    final primaryColor = isRest ? const Color(0xFFFF6B35) : const Color(0xFF00D4AA);
-    final isRunning = timer.state == TimerState.running || timer.state == TimerState.resting;
+    final primaryColor =
+        isRest ? const Color(0xFFFF6B35) : const Color(0xFF00D4AA);
+    final isRunning =
+        timer.state == TimerState.running || timer.state == TimerState.resting;
 
     return LayoutBuilder(
       builder: (context, constraints) {
         final screenSize = MediaQuery.of(context).size;
         final isSmallScreen = screenSize.height < 700 || screenSize.width < 400;
-        final isVerySmallScreen = screenSize.height < 600 || screenSize.width < 350;
+        final isVerySmallScreen =
+            screenSize.height < 600 || screenSize.width < 350;
 
         // Calculate optimal circle size based on available space and screen characteristics
         final availableWidth = constraints.maxWidth;
         final availableHeight = constraints.maxHeight;
-        final minDimension = availableWidth < availableHeight ? availableWidth : availableHeight;
+        final minDimension =
+            availableWidth < availableHeight ? availableWidth : availableHeight;
 
         // Calculate max allowed size first
         final maxAllowedSize = minDimension * 0.9;
         const absoluteMinSize = 80.0; // Reduced absolute minimum
 
         // Ensure we have a valid range for clamping
-        final effectiveMinSize = absoluteMinSize > maxAllowedSize ? maxAllowedSize * 0.8 : absoluteMinSize;
+        final effectiveMinSize = absoluteMinSize > maxAllowedSize
+            ? maxAllowedSize * 0.8
+            : absoluteMinSize;
 
         // More conservative sizing to prevent overflow
         double circleSize;
@@ -831,7 +851,9 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         circleSize = circleSize.clamp(effectiveMinSize, maxAllowedSize);
 
         // Calculate progress
-        final totalDuration = timer.isInRestPeriod ? timer.restDurationSeconds : timer.setDurationSeconds;
+        final totalDuration = timer.isInRestPeriod
+            ? timer.restDurationSeconds
+            : timer.setDurationSeconds;
         final elapsed = totalDuration - timer.remainingSeconds;
         final progressValue = totalDuration > 0 ? elapsed / totalDuration : 0.0;
 
@@ -858,16 +880,16 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                             shape: BoxShape.circle,
                             gradient: RadialGradient(
                               colors: [
-                                primaryColor.withOpacity(0.2),
-                                primaryColor.withOpacity(0.1),
-                                primaryColor.withOpacity(0.05),
+                                primaryColor.withValues(alpha: 0.2),
+                                primaryColor.withValues(alpha: 0.1),
+                                primaryColor.withValues(alpha: 0.05),
                                 Colors.transparent,
                               ],
                               stops: const [0.0, 0.3, 0.6, 1.0],
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: primaryColor.withOpacity(0.4),
+                                color: primaryColor.withValues(alpha: 0.4),
                                 blurRadius: circleSize * 0.12,
                                 spreadRadius: 0,
                               ),
@@ -884,12 +906,12 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                             shape: BoxShape.circle,
                             gradient: RadialGradient(
                               colors: [
-                                Colors.black.withOpacity(0.6),
-                                Colors.black.withOpacity(0.8),
+                                Colors.black.withValues(alpha: 0.6),
+                                Colors.black.withValues(alpha: 0.8),
                               ],
                             ),
                             border: Border.all(
-                              color: primaryColor.withOpacity(0.3),
+                              color: primaryColor.withValues(alpha: 0.3),
                               width: 2,
                             ),
                           ),
@@ -903,8 +925,10 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                           child: CircularProgressIndicator(
                             value: progressValue,
                             strokeWidth: (circleSize * 0.025).clamp(4.0, 8.0),
-                            backgroundColor: Colors.white.withOpacity(0.1),
-                            valueColor: AlwaysStoppedAnimation<Color>(primaryColor),
+                            backgroundColor:
+                                Colors.white.withValues(alpha: 0.1),
+                            valueColor:
+                                AlwaysStoppedAnimation<Color>(primaryColor),
                             strokeCap: StrokeCap.round,
                           ),
                         ),
@@ -928,12 +952,13 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                                   gradient: LinearGradient(
                                     colors: [
                                       primaryColor,
-                                      primaryColor.withOpacity(0.8),
+                                      primaryColor.withValues(alpha: 0.8),
                                     ],
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: primaryColor.withOpacity(0.5),
+                                      color:
+                                          primaryColor.withValues(alpha: 0.5),
                                       blurRadius: 12,
                                       offset: const Offset(0, 2),
                                     ),
@@ -960,9 +985,9 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                                 ),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(12),
-                                  color: Colors.black.withOpacity(0.5),
+                                  color: Colors.black.withValues(alpha: 0.5),
                                   border: Border.all(
-                                    color: Colors.white.withOpacity(0.2),
+                                    color: Colors.white.withValues(alpha: 0.2),
                                     width: 1,
                                   ),
                                 ),
@@ -973,7 +998,9 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                                     fontWeight: FontWeight.w300,
                                     color: Colors.white,
                                     height: 1.0,
-                                    fontFeatures: const [FontFeature.tabularFigures()],
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures()
+                                    ],
                                   ),
                                 ),
                               ),
@@ -988,7 +1015,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                                 ),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(16),
-                                  color: primaryColor.withOpacity(0.2),
+                                  color: primaryColor.withValues(alpha: 0.2),
                                 ),
                                 child: Text(
                                   '${(progressValue * 100).toInt()}%',
@@ -1010,13 +1037,15 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                                   ),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(10),
-                                    color: Colors.white.withOpacity(0.1),
+                                    color: Colors.white.withValues(alpha: 0.1),
                                   ),
                                   child: Text(
                                     _getStateText(timer.state),
                                     style: TextStyle(
-                                      fontSize: (circleSize * 0.035).clamp(9.0, 11.0),
-                                      color: Colors.white.withOpacity(0.7),
+                                      fontSize:
+                                          (circleSize * 0.035).clamp(9.0, 11.0),
+                                      color:
+                                          Colors.white.withValues(alpha: 0.7),
                                       letterSpacing: 0.5,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -1038,7 +1067,8 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
     );
   }
 
-  Widget _buildEnhancedControlButtons(TimerController controller, TimerModel timer) {
+  Widget _buildEnhancedControlButtons(
+      TimerController controller, TimerModel timer) {
     final screenSize = MediaQuery.of(context).size;
     final isSmallScreen = screenSize.height < 700 || screenSize.width < 400;
     final isVerySmallScreen = screenSize.height < 600 || screenSize.width < 350;
@@ -1066,19 +1096,19 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         borderRadius: BorderRadius.circular(24),
         gradient: LinearGradient(
           colors: [
-            Colors.white.withOpacity(0.08),
-            Colors.white.withOpacity(0.04),
+            Colors.white.withValues(alpha: 0.08),
+            Colors.white.withValues(alpha: 0.04),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         border: Border.all(
-          color: Colors.white.withOpacity(0.12),
+          color: Colors.white.withValues(alpha: 0.12),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -1091,7 +1121,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
           _buildControlButton(
             icon: Icons.refresh_rounded,
             onPressed: controller.resetTimer,
-            color: Colors.white.withOpacity(0.2),
+            color: Colors.white.withValues(alpha: 0.2),
             size: sideButtonSize,
             label: 'Reset',
             isEnabled: timer.state != TimerState.idle,
@@ -1100,13 +1130,23 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
 
           // Main play/pause button
           _buildControlButton(
-            icon: timer.state == TimerState.running || timer.state == TimerState.resting ? Icons.pause_rounded : Icons.play_arrow_rounded,
-            onPressed:
-                timer.state == TimerState.running || timer.state == TimerState.resting ? controller.pauseTimer : controller.startTimer,
-            color: timer.isInRestPeriod ? const Color(0xFFFF6B35) : const Color(0xFF00D4AA),
+            icon: timer.state == TimerState.running ||
+                    timer.state == TimerState.resting
+                ? Icons.pause_rounded
+                : Icons.play_arrow_rounded,
+            onPressed: timer.state == TimerState.running ||
+                    timer.state == TimerState.resting
+                ? controller.pauseTimer
+                : controller.startTimer,
+            color: timer.isInRestPeriod
+                ? const Color(0xFFFF6B35)
+                : const Color(0xFF00D4AA),
             size: mainButtonSize,
             isMain: true,
-            label: timer.state == TimerState.running || timer.state == TimerState.resting ? 'Pause' : 'Start',
+            label: timer.state == TimerState.running ||
+                    timer.state == TimerState.resting
+                ? 'Pause'
+                : 'Start',
             isEnabled: true,
             isSmallScreen: isVerySmallScreen,
           ),
@@ -1115,10 +1155,11 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
           _buildControlButton(
             icon: Icons.tune_rounded,
             onPressed: () => _showSettingsModal(context, controller),
-            color: Colors.white.withOpacity(0.2),
+            color: Colors.white.withValues(alpha: 0.2),
             size: sideButtonSize,
             label: 'Settings',
-            isEnabled: timer.state == TimerState.idle || timer.state == TimerState.paused,
+            isEnabled: timer.state == TimerState.idle ||
+                timer.state == TimerState.paused,
             isSmallScreen: isVerySmallScreen,
           ),
         ],
@@ -1136,8 +1177,9 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
     bool isEnabled = true,
     bool isSmallScreen = false,
   }) {
-    final buttonColor = isEnabled ? color : Colors.grey.withOpacity(0.3);
-    final iconColor = isEnabled ? Colors.white : Colors.white.withOpacity(0.5);
+    final buttonColor = isEnabled ? color : Colors.grey.withValues(alpha: 0.3);
+    final iconColor =
+        isEnabled ? Colors.white : Colors.white.withValues(alpha: 0.5);
     final labelFontSize = isSmallScreen ? 10.0 : 12.0;
 
     return Column(
@@ -1152,7 +1194,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                 ? RadialGradient(
                     colors: [
                       buttonColor,
-                      buttonColor.withOpacity(0.8),
+                      buttonColor.withValues(alpha: 0.8),
                     ],
                   )
                 : null,
@@ -1160,7 +1202,9 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
             boxShadow: isEnabled
                 ? [
                     BoxShadow(
-                      color: isMain ? buttonColor.withOpacity(0.5) : Colors.black.withOpacity(0.3),
+                      color: isMain
+                          ? buttonColor.withValues(alpha: 0.5)
+                          : Colors.black.withValues(alpha: 0.3),
                       blurRadius: isMain ? 20 : 10,
                       spreadRadius: isMain ? 2 : 1,
                       offset: const Offset(0, 3),
@@ -1185,7 +1229,9 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         Text(
           label,
           style: TextStyle(
-            color: isEnabled ? Colors.white.withOpacity(0.8) : Colors.white.withOpacity(0.4),
+            color: isEnabled
+                ? Colors.white.withValues(alpha: 0.8)
+                : Colors.white.withValues(alpha: 0.4),
             fontSize: labelFontSize,
             fontWeight: FontWeight.w500,
           ),
@@ -1271,7 +1317,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
               width: 36,
               height: 3,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.3),
+                color: Colors.white.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -1285,8 +1331,8 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        const Color(0xFF00D4AA).withOpacity(0.2),
-                        const Color(0xFF00D4AA).withOpacity(0.1),
+                        const Color(0xFF00D4AA).withValues(alpha: 0.2),
+                        const Color(0xFF00D4AA).withValues(alpha: 0.1),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(12),
@@ -1390,12 +1436,12 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
         borderRadius: BorderRadius.circular(16),
         gradient: LinearGradient(
           colors: [
-            Colors.white.withOpacity(0.05),
-            Colors.white.withOpacity(0.02),
+            Colors.white.withValues(alpha: 0.05),
+            Colors.white.withValues(alpha: 0.02),
           ],
         ),
         border: Border.all(
-          color: Colors.white.withOpacity(0.08),
+          color: Colors.white.withValues(alpha: 0.08),
           width: 1,
         ),
       ),
@@ -1411,7 +1457,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.15),
+                    color: color.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
@@ -1437,7 +1483,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                       Text(
                         subtitle,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 13,
                         ),
                       ),
@@ -1446,7 +1492,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
                 ),
                 Icon(
                   Icons.arrow_forward_ios_rounded,
-                  color: Colors.white.withOpacity(0.3),
+                  color: Colors.white.withValues(alpha: 0.3),
                   size: 16,
                 ),
               ],
@@ -1490,13 +1536,13 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
               colors: [
-                const Color(0xFFFF6B35).withOpacity(0.2),
-                const Color(0xFFFF8E53).withOpacity(0.1),
+                const Color(0xFFFF6B35).withValues(alpha: 0.2),
+                const Color(0xFFFF8E53).withValues(alpha: 0.1),
               ],
             ),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: const Color(0xFFFF6B35).withOpacity(0.3),
+              color: const Color(0xFFFF6B35).withValues(alpha: 0.3),
               width: 1,
             ),
           ),
@@ -1531,7 +1577,7 @@ class _TimerViewState extends State<TimerView> with TickerProviderStateMixin {
               Text(
                 _getStreakMessage(streak),
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.8),
+                  color: Colors.white.withValues(alpha: 0.8),
                   fontSize: 14,
                 ),
                 textAlign: TextAlign.center,
@@ -1621,13 +1667,16 @@ class _SettingsModalState extends State<_SettingsModal> {
                   _buildSlider('Total Sets', _totalSets, 1, 20, (value) {
                     setState(() => _totalSets = value.round());
                   }, context),
-                  _buildSlider('Set Duration (seconds)', _setDuration, 10, 300, (value) {
+                  _buildSlider('Set Duration (seconds)', _setDuration, 10, 300,
+                      (value) {
                     setState(() => _setDuration = value.round());
                   }, context),
-                  _buildSlider('Rest Duration (seconds)', _restDuration, 5, 120, (value) {
+                  _buildSlider('Rest Duration (seconds)', _restDuration, 5, 120,
+                      (value) {
                     setState(() => _restDuration = value.round());
                   }, context),
-                  _buildSlider('Rest After Sets', _restAfterSets, 1, 5, (value) {
+                  _buildSlider('Rest After Sets', _restAfterSets, 1, 5,
+                      (value) {
                     setState(() => _restAfterSets = value.round());
                   }, context),
                 ],
@@ -1707,7 +1756,8 @@ class _SettingsModalState extends State<_SettingsModal> {
     );
   }
 
-  Widget _buildSlider(String label, int value, int min, int max, ValueChanged<double> onChanged, BuildContext context) {
+  Widget _buildSlider(String label, int value, int min, int max,
+      ValueChanged<double> onChanged, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
       child: Column(
@@ -1738,9 +1788,9 @@ class _SettingsModalState extends State<_SettingsModal> {
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
               activeTrackColor: const Color(0xFF00D4AA),
-              inactiveTrackColor: Colors.white.withOpacity(0.2),
+              inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
               thumbColor: const Color(0xFF00D4AA),
-              overlayColor: const Color(0xFF00D4AA).withOpacity(0.2),
+              overlayColor: const Color(0xFF00D4AA).withValues(alpha: 0.2),
               trackHeight: 4,
             ),
             child: Slider(

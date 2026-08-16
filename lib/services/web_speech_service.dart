@@ -10,14 +10,14 @@ class WebSpeechService {
   WebSpeechService._internal();
 
   bool _isSupported = false;
-  List<WebSpeechVoice> _availableVoices = [];
+  final List<WebSpeechVoice> _availableVoices = [];
   WebSpeechVoice? _selectedVoice;
-  
+
   // Voice settings
   double _rate = 1.0;
   double _pitch = 1.0;
   double _volume = 1.0;
-  String _preferredLanguage = 'en-US';
+  final String _preferredLanguage = 'en-US';
   String _preferredGender = 'female';
 
   // Getters
@@ -39,7 +39,8 @@ class WebSpeechService {
     // Only initialize on web - the actual web implementation would go here
     // For now, we'll set it as not supported to avoid compilation issues
     print('🌐 Web Speech API initialization (web platform detected)');
-    _isSupported = false; // Will be properly implemented when running on actual web
+    _isSupported =
+        false; // Will be properly implemented when running on actual web
   }
 
   /// Set voice preferences
@@ -77,7 +78,7 @@ class WebSpeechService {
       print('⚠️ Web Speech API only works on web platforms');
       return;
     }
-    
+
     if (!_isSupported || text.isEmpty) {
       print('⚠️ Web Speech API not supported or text is empty');
       return;
@@ -90,7 +91,7 @@ class WebSpeechService {
   /// Stop current speech
   Future<void> stop() async {
     if (!kIsWeb) return;
-    
+
     if (_isSupported) {
       print('🛑 Web Speech stopped');
     }
@@ -98,7 +99,8 @@ class WebSpeechService {
 
   /// Test voice with a sample message
   Future<void> testVoice() async {
-    await speak('Hello! This is a test of the Web Speech API. The voice quality is much better than the default text-to-speech.');
+    await speak(
+        'Hello! This is a test of the Web Speech API. The voice quality is much better than the default text-to-speech.');
   }
 }
 
@@ -122,4 +124,4 @@ class WebSpeechVoice {
   String toString() {
     return 'WebSpeechVoice(name: $name, lang: $lang, gender: $gender, local: $isLocal)';
   }
-} 
+}

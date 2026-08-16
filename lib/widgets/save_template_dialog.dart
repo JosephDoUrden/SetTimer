@@ -128,7 +128,9 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
         constraints: BoxConstraints(
           maxWidth: isSmallScreen ? screenSize.width * 0.95 : 420,
           maxHeight: isKeyboardVisible
-              ? screenSize.height - keyboardHeight - 60 // Conservative space for keyboard
+              ? screenSize.height -
+                  keyboardHeight -
+                  60 // Conservative space for keyboard
               : screenSize.height * 0.85,
         ),
         child: Container(
@@ -136,12 +138,12 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
             color: const Color(0xFF1A1A1A),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: const Color(0xFF00D4AA).withOpacity(0.3),
+              color: const Color(0xFF00D4AA).withValues(alpha: 0.3),
               width: 1,
             ),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF00D4AA).withOpacity(0.1),
+                color: const Color(0xFF00D4AA).withValues(alpha: 0.1),
                 blurRadius: 20,
                 spreadRadius: 5,
               ),
@@ -156,7 +158,7 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFF00D4AA).withOpacity(0.1),
+                      const Color(0xFF00D4AA).withValues(alpha: 0.1),
                       Colors.transparent,
                     ],
                     begin: Alignment.topCenter,
@@ -172,7 +174,7 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                     Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF00D4AA).withOpacity(0.2),
+                        color: const Color(0xFF00D4AA).withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: const Icon(
@@ -226,13 +228,14 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: [
-                                const Color(0xFF00D4AA).withOpacity(0.1),
-                                const Color(0xFF00D4AA).withOpacity(0.05),
+                                const Color(0xFF00D4AA).withValues(alpha: 0.1),
+                                const Color(0xFF00D4AA).withValues(alpha: 0.05),
                               ],
                             ),
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
-                              color: const Color(0xFF00D4AA).withOpacity(0.3),
+                              color: const Color(0xFF00D4AA)
+                                  .withValues(alpha: 0.3),
                               width: 1,
                             ),
                           ),
@@ -251,7 +254,8 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                                   Text(
                                     'Current Settings',
                                     style: TextStyle(
-                                      color: Colors.white.withOpacity(0.9),
+                                      color:
+                                          Colors.white.withValues(alpha: 0.9),
                                       fontWeight: FontWeight.w600,
                                       fontSize: 12,
                                     ),
@@ -263,10 +267,18 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                                 spacing: 6,
                                 runSpacing: 4,
                                 children: [
-                                  _buildSettingChip('${widget.currentSettings.totalSets} sets', Icons.repeat),
-                                  _buildSettingChip('${widget.currentSettings.setDurationSeconds}s work', Icons.play_arrow),
-                                  _buildSettingChip('${widget.currentSettings.restDurationSeconds}s rest', Icons.pause),
-                                  _buildSettingChip('Rest after ${widget.currentSettings.restAfterSets}', Icons.schedule),
+                                  _buildSettingChip(
+                                      '${widget.currentSettings.totalSets} sets',
+                                      Icons.repeat),
+                                  _buildSettingChip(
+                                      '${widget.currentSettings.setDurationSeconds}s work',
+                                      Icons.play_arrow),
+                                  _buildSettingChip(
+                                      '${widget.currentSettings.restDurationSeconds}s rest',
+                                      Icons.pause),
+                                  _buildSettingChip(
+                                      'Rest after ${widget.currentSettings.restAfterSets}',
+                                      Icons.schedule),
                                 ],
                               ),
                             ],
@@ -279,7 +291,8 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                           'Template Name',
                           TextFormField(
                             controller: _nameController,
-                            style: const TextStyle(color: Colors.white, fontSize: 14),
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 14),
                             decoration: _buildInputDecoration(
                               'e.g., My Custom HIIT',
                               Icons.edit,
@@ -311,7 +324,8 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                           'Description',
                           TextFormField(
                             controller: _descriptionController,
-                            style: const TextStyle(color: Colors.white, fontSize: 14),
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 14),
                             maxLines: isKeyboardVisible ? 1 : 2,
                             decoration: _buildInputDecoration(
                               'Describe your workout routine...',
@@ -338,8 +352,9 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                         _buildInputSection(
                           'Category',
                           DropdownButtonFormField<String>(
-                            value: _selectedCategory,
-                            style: const TextStyle(color: Colors.white, fontSize: 14),
+                            initialValue: _selectedCategory,
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 14),
                             dropdownColor: const Color(0xFF2A2A2A),
                             decoration: _buildInputDecoration(
                               'Select category',
@@ -367,7 +382,8 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                             GridView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 4,
                                 crossAxisSpacing: 6,
                                 mainAxisSpacing: 6,
@@ -376,7 +392,8 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                               itemCount: _iconOptions.length,
                               itemBuilder: (context, index) {
                                 final iconData = _iconOptions[index];
-                                final isSelected = _selectedIcon == iconData['name'];
+                                final isSelected =
+                                    _selectedIcon == iconData['name'];
                                 return GestureDetector(
                                   onTap: () {
                                     setState(() {
@@ -387,22 +404,33 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                                     decoration: BoxDecoration(
                                       gradient: isSelected
                                           ? const LinearGradient(
-                                              colors: [Color(0xFF00D4AA), Color(0xFF00B4AA)],
+                                              colors: [
+                                                Color(0xFF00D4AA),
+                                                Color(0xFF00B4AA)
+                                              ],
                                             )
                                           : null,
-                                      color: isSelected ? null : Colors.white.withOpacity(0.1),
+                                      color: isSelected
+                                          ? null
+                                          : Colors.white.withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(
-                                        color: isSelected ? const Color(0xFF00D4AA) : Colors.white.withOpacity(0.2),
+                                        color: isSelected
+                                            ? const Color(0xFF00D4AA)
+                                            : Colors.white
+                                                .withValues(alpha: 0.2),
                                         width: isSelected ? 2 : 1,
                                       ),
                                     ),
                                     child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         Icon(
                                           _getIconData(iconData['name']!),
-                                          color: isSelected ? Colors.white : Colors.white70,
+                                          color: isSelected
+                                              ? Colors.white
+                                              : Colors.white70,
                                           size: 16,
                                         ),
                                         const SizedBox(height: 2),
@@ -410,8 +438,12 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                                           iconData['label']!,
                                           style: TextStyle(
                                             fontSize: 7,
-                                            color: isSelected ? Colors.white : Colors.white70,
-                                            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                                            color: isSelected
+                                                ? Colors.white
+                                                : Colors.white70,
+                                            fontWeight: isSelected
+                                                ? FontWeight.w600
+                                                : FontWeight.normal,
                                           ),
                                           textAlign: TextAlign.center,
                                           maxLines: 1,
@@ -437,7 +469,7 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                 decoration: BoxDecoration(
                   border: Border(
                     top: BorderSide(
-                      color: Colors.white.withOpacity(0.1),
+                      color: Colors.white.withValues(alpha: 0.1),
                       width: 1,
                     ),
                   ),
@@ -446,18 +478,23 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: _isLoading ? null : () => Navigator.of(context).pop(false),
+                        onPressed: _isLoading
+                            ? null
+                            : () => Navigator.of(context).pop(false),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: Colors.white70,
-                          side: BorderSide(color: Colors.white.withOpacity(0.3)),
-                          padding: EdgeInsets.symmetric(vertical: isKeyboardVisible ? 10 : 12),
+                          side: BorderSide(
+                              color: Colors.white.withValues(alpha: 0.3)),
+                          padding: EdgeInsets.symmetric(
+                              vertical: isKeyboardVisible ? 10 : 12),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
                         child: const Text(
                           'Cancel',
-                          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                          style: TextStyle(
+                              fontWeight: FontWeight.w600, fontSize: 14),
                         ),
                       ),
                     ),
@@ -470,11 +507,13 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                           backgroundColor: const Color(0xFF00D4AA),
                           foregroundColor: Colors.white,
                           elevation: 0,
-                          padding: EdgeInsets.symmetric(vertical: isKeyboardVisible ? 10 : 12),
+                          padding: EdgeInsets.symmetric(
+                              vertical: isKeyboardVisible ? 10 : 12),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          shadowColor: const Color(0xFF00D4AA).withOpacity(0.3),
+                          shadowColor:
+                              const Color(0xFF00D4AA).withValues(alpha: 0.3),
                         ),
                         child: _isLoading
                             ? const SizedBox(
@@ -482,7 +521,8 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                                 height: 14,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colors.white),
                                 ),
                               )
                             : const Row(
@@ -492,7 +532,9 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
                                   SizedBox(width: 4),
                                   Text(
                                     'Save Template',
-                                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13),
                                   ),
                                 ],
                               ),
@@ -512,7 +554,7 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
@@ -527,7 +569,7 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
           Text(
             text,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.8),
+              color: Colors.white.withValues(alpha: 0.8),
               fontSize: 10,
               fontWeight: FontWeight.w500,
             ),
@@ -544,7 +586,7 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
         Text(
           label,
           style: TextStyle(
-            color: Colors.white.withOpacity(0.9),
+            color: Colors.white.withValues(alpha: 0.9),
             fontSize: 13,
             fontWeight: FontWeight.w600,
           ),
@@ -559,7 +601,7 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
     return InputDecoration(
       hintText: hint,
       hintStyle: TextStyle(
-        color: Colors.white.withOpacity(0.5),
+        color: Colors.white.withValues(alpha: 0.5),
         fontSize: 13,
       ),
       prefixIcon: Icon(
@@ -568,18 +610,18 @@ class _SaveTemplateDialogState extends State<SaveTemplateDialog> {
         size: 18,
       ),
       filled: true,
-      fillColor: Colors.white.withOpacity(0.05),
+      fillColor: Colors.white.withValues(alpha: 0.05),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(
-          color: Colors.white.withOpacity(0.2),
+          color: Colors.white.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(
-          color: Colors.white.withOpacity(0.2),
+          color: Colors.white.withValues(alpha: 0.2),
           width: 1,
         ),
       ),

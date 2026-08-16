@@ -1,51 +1,46 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'dev.flutter.flutter-gradle-plugin'
+}
+
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file('local.properties')
+
 if (localPropertiesFile.exists()) {
     localPropertiesFile.withReader('UTF-8') { reader ->
         localProperties.load(reader)
     }
 }
 
-def flutterRoot = localProperties.getProperty('flutter.sdk')
-if (flutterRoot == null) {
-    throw new FileNotFoundException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
-}
-
-apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
-
 android {
     namespace = "com.settimer.settimer"
-    compileSdk = 34 // Ensure this is appropriate for AGP 7.3.0
+    compileSdk = 36
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11
+        jvmTarget = '17'
     }
 
     defaultConfig {
         applicationId = "com.settimer.settimer"
-        minSdk = 21
-        targetSdk = 34 // Ensure this is appropriate
+        minSdkVersion = flutter.minSdkVersion
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
-        
         multiDexEnabled true
     }
 
     signingConfigs {
         debug {
-            // Default debug signing config
         }
+
         release {
-            // TODO: Configure your release signing key
-            // For now, this block can be empty or set up as needed for release builds.
-            // Do NOT put 'signingConfig signingConfigs.debug' here!
         }
     }
 
@@ -55,18 +50,14 @@ android {
             debuggable true
             signingConfig signingConfigs.debug
         }
+
         release {
             signingConfig signingConfigs.debug
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            
-            // Optimize for distribution
-            zipAlignEnabled true
-            debuggable false
+            minifyEnabled false
+            shrinkResources false
         }
     }
-    
+
     buildFeatures {
         buildConfig true
     }
@@ -76,6 +67,6 @@ flutter {
     source = '../..'
 }
 
-dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+flutter {
+    source = '../..'
 }

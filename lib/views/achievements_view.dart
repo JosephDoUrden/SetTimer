@@ -10,7 +10,8 @@ class AchievementsView extends StatefulWidget {
   State<AchievementsView> createState() => _AchievementsViewState();
 }
 
-class _AchievementsViewState extends State<AchievementsView> with TickerProviderStateMixin {
+class _AchievementsViewState extends State<AchievementsView>
+    with TickerProviderStateMixin {
   final AchievementService _achievementService = AchievementService();
   late TabController _tabController;
 
@@ -145,12 +146,13 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF00D4AA).withOpacity(0.2),
-            const Color(0xFF00D4AA).withOpacity(0.1),
+            const Color(0xFF00D4AA).withValues(alpha: 0.2),
+            const Color(0xFF00D4AA).withValues(alpha: 0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF00D4AA).withOpacity(0.3)),
+        border:
+            Border.all(color: const Color(0xFF00D4AA).withValues(alpha: 0.3)),
       ),
       child: Column(
         children: [
@@ -164,7 +166,7 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                   gradient: LinearGradient(
                     colors: [
                       const Color(0xFF00D4AA),
-                      const Color(0xFF00D4AA).withOpacity(0.7),
+                      const Color(0xFF00D4AA).withValues(alpha: 0.7),
                     ],
                   ),
                 ),
@@ -190,7 +192,7 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                     Text(
                       '${_userLevel['currentPoints']} points',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.8),
+                        color: Colors.white.withValues(alpha: 0.8),
                         fontSize: 14,
                       ),
                     ),
@@ -211,7 +213,7 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                   Text(
                     'Unlocked',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.6),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 12,
                     ),
                   ),
@@ -230,14 +232,14 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                     Text(
                       'Progress to ${_userLevel['nextLevel']}',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.8),
+                        color: Colors.white.withValues(alpha: 0.8),
                         fontSize: 14,
                       ),
                     ),
                     Text(
                       '${_userLevel['pointsForNext']} points needed',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12,
                       ),
                     ),
@@ -248,8 +250,9 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                   borderRadius: BorderRadius.circular(4),
                   child: LinearProgressIndicator(
                     value: _userLevel['progress'] / 100.0,
-                    backgroundColor: Colors.white.withOpacity(0.1),
-                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF00D4AA)),
+                    backgroundColor: Colors.white.withValues(alpha: 0.1),
+                    valueColor:
+                        const AlwaysStoppedAnimation<Color>(Color(0xFF00D4AA)),
                     minHeight: 6,
                   ),
                 ),
@@ -281,12 +284,13 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
   }
 
   Widget _buildAchievementsByType(AchievementType type) {
-    final typeAchievements = _allAchievements.where((a) => a.type == type).toList()
-      ..sort((a, b) {
-        if (a.isUnlocked && !b.isUnlocked) return -1;
-        if (!a.isUnlocked && b.isUnlocked) return 1;
-        return a.targetValue.compareTo(b.targetValue);
-      });
+    final typeAchievements =
+        _allAchievements.where((a) => a.type == type).toList()
+          ..sort((a, b) {
+            if (a.isUnlocked && !b.isUnlocked) return -1;
+            if (!a.isUnlocked && b.isUnlocked) return 1;
+            return a.targetValue.compareTo(b.targetValue);
+          });
 
     return ListView.builder(
       padding: const EdgeInsets.all(16),
@@ -314,17 +318,19 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
               gradient: LinearGradient(
                 colors: isUnlocked
                     ? [
-                        achievement.color.withOpacity(0.2),
-                        achievement.color.withOpacity(0.1),
+                        achievement.color.withValues(alpha: 0.2),
+                        achievement.color.withValues(alpha: 0.1),
                       ]
                     : [
-                        Colors.white.withOpacity(0.05),
-                        Colors.white.withOpacity(0.02),
+                        Colors.white.withValues(alpha: 0.05),
+                        Colors.white.withValues(alpha: 0.02),
                       ],
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: isUnlocked ? achievement.color.withOpacity(0.3) : Colors.white.withOpacity(0.1),
+                color: isUnlocked
+                    ? achievement.color.withValues(alpha: 0.3)
+                    : Colors.white.withValues(alpha: 0.1),
               ),
             ),
             child: Row(
@@ -335,11 +341,15 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                   height: 50,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: isUnlocked ? achievement.color.withOpacity(0.2) : Colors.white.withOpacity(0.1),
+                    color: isUnlocked
+                        ? achievement.color.withValues(alpha: 0.2)
+                        : Colors.white.withValues(alpha: 0.1),
                   ),
                   child: Icon(
                     achievement.icon,
-                    color: isUnlocked ? achievement.color : Colors.white.withOpacity(0.5),
+                    color: isUnlocked
+                        ? achievement.color
+                        : Colors.white.withValues(alpha: 0.5),
                     size: 24,
                   ),
                 ),
@@ -356,7 +366,9 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                             child: Text(
                               achievement.title,
                               style: TextStyle(
-                                color: isUnlocked ? Colors.white : Colors.white.withOpacity(0.8),
+                                color: isUnlocked
+                                    ? Colors.white
+                                    : Colors.white.withValues(alpha: 0.8),
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -369,7 +381,7 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                       Text(
                         achievement.description,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.7),
+                          color: Colors.white.withValues(alpha: 0.7),
                           fontSize: 14,
                         ),
                       ),
@@ -401,9 +413,11 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                               children: [
                                 Expanded(
                                   child: Text(
-                                    _achievementService.formatAchievementProgress(achievement),
+                                    _achievementService
+                                        .formatAchievementProgress(achievement),
                                     style: TextStyle(
-                                      color: Colors.white.withOpacity(0.6),
+                                      color:
+                                          Colors.white.withValues(alpha: 0.6),
                                       fontSize: 12,
                                     ),
                                   ),
@@ -423,8 +437,10 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                               borderRadius: BorderRadius.circular(2),
                               child: LinearProgressIndicator(
                                 value: progress / 100,
-                                backgroundColor: Colors.white.withOpacity(0.1),
-                                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF00D4AA)),
+                                backgroundColor:
+                                    Colors.white.withValues(alpha: 0.1),
+                                valueColor: const AlwaysStoppedAnimation<Color>(
+                                    Color(0xFF00D4AA)),
                                 minHeight: 3,
                               ),
                             ),
@@ -468,9 +484,9 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: tierColor.withOpacity(0.2),
+        color: tierColor.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: tierColor.withOpacity(0.5)),
+        border: Border.all(color: tierColor.withValues(alpha: 0.5)),
       ),
       child: Text(
         tierText.toUpperCase(),
@@ -504,8 +520,8 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     colors: [
-                      achievement.color.withOpacity(0.3),
-                      achievement.color.withOpacity(0.1),
+                      achievement.color.withValues(alpha: 0.3),
+                      achievement.color.withValues(alpha: 0.1),
                     ],
                   ),
                 ),
@@ -529,7 +545,7 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
               Text(
                 achievement.description,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.8),
+                  color: Colors.white.withValues(alpha: 0.8),
                   fontSize: 14,
                 ),
                 textAlign: TextAlign.center,
@@ -537,9 +553,10 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
               const SizedBox(height: 16),
               if (achievement.isUnlocked) ...[
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: achievement.color.withOpacity(0.2),
+                    color: achievement.color.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -565,7 +582,8 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                 Column(
                   children: [
                     Text(
-                      _achievementService.formatAchievementProgress(achievement),
+                      _achievementService
+                          .formatAchievementProgress(achievement),
                       style: const TextStyle(
                         color: Color(0xFF00D4AA),
                         fontSize: 16,
@@ -576,7 +594,7 @@ class _AchievementsViewState extends State<AchievementsView> with TickerProvider
                     Text(
                       _achievementService.getMotivationMessage(achievement),
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12,
                       ),
                       textAlign: TextAlign.center,

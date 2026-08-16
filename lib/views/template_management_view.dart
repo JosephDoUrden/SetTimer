@@ -32,7 +32,8 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
 
     try {
       final allPresets = await _presetService.getAllPresets();
-      final customPresets = allPresets.where((preset) => !preset.isDefault).toList();
+      final customPresets =
+          allPresets.where((preset) => !preset.isDefault).toList();
       final categories = await _presetService.getCategories();
 
       setState(() {
@@ -50,7 +51,9 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
 
   List<PresetModel> get _filteredPresets {
     if (_selectedCategory == 'All') return _customPresets;
-    return _customPresets.where((preset) => preset.category == _selectedCategory).toList();
+    return _customPresets
+        .where((preset) => preset.category == _selectedCategory)
+        .toList();
   }
 
   @override
@@ -74,7 +77,10 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
             children: [
               _buildModernHeader(),
               if (_isLoading)
-                const Expanded(child: Center(child: CircularProgressIndicator(color: Color(0xFF00D4AA))))
+                const Expanded(
+                    child: Center(
+                        child: CircularProgressIndicator(
+                            color: Color(0xFF00D4AA))))
               else ...[
                 if (_categories.length > 1) _buildCategoryFilter(),
                 Expanded(child: _buildContent()),
@@ -99,12 +105,12 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  Colors.white.withOpacity(0.12),
-                  Colors.white.withOpacity(0.06),
+                  Colors.white.withValues(alpha: 0.12),
+                  Colors.white.withValues(alpha: 0.06),
                 ],
               ),
               border: Border.all(
-                color: Colors.white.withOpacity(0.15),
+                color: Colors.white.withValues(alpha: 0.15),
                 width: 1,
               ),
             ),
@@ -133,7 +139,7 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
                 Text(
                   'Manage your custom workout templates',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 14,
                   ),
                 ),
@@ -166,14 +172,16 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
                   _selectedCategory = category;
                 });
               },
-              backgroundColor: Colors.white.withOpacity(0.1),
-              selectedColor: const Color(0xFF00D4AA).withOpacity(0.3),
+              backgroundColor: Colors.white.withValues(alpha: 0.1),
+              selectedColor: const Color(0xFF00D4AA).withValues(alpha: 0.3),
               labelStyle: TextStyle(
                 color: isSelected ? const Color(0xFF00D4AA) : Colors.white70,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
               ),
               side: BorderSide(
-                color: isSelected ? const Color(0xFF00D4AA) : Colors.white.withOpacity(0.2),
+                color: isSelected
+                    ? const Color(0xFF00D4AA)
+                    : Colors.white.withValues(alpha: 0.2),
               ),
             ),
           );
@@ -214,20 +222,22 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF00D4AA).withOpacity(0.2),
-                  const Color(0xFF00D4AA).withOpacity(0.1),
+                  const Color(0xFF00D4AA).withValues(alpha: 0.2),
+                  const Color(0xFF00D4AA).withValues(alpha: 0.1),
                 ],
               ),
             ),
             child: Icon(
               Icons.library_add_outlined,
               size: 40,
-              color: const Color(0xFF00D4AA).withOpacity(0.7),
+              color: const Color(0xFF00D4AA).withValues(alpha: 0.7),
             ),
           ),
           const SizedBox(height: 24),
           Text(
-            _customPresets.isEmpty ? 'No Custom Templates' : 'No Templates in "$_selectedCategory"',
+            _customPresets.isEmpty
+                ? 'No Custom Templates'
+                : 'No Templates in "$_selectedCategory"',
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w600,
@@ -242,7 +252,7 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
-              color: Colors.white.withOpacity(0.6),
+              color: Colors.white.withValues(alpha: 0.6),
             ),
           ),
         ],
@@ -257,14 +267,14 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
         borderRadius: BorderRadius.circular(16),
         gradient: LinearGradient(
           colors: [
-            Colors.white.withOpacity(0.08),
-            Colors.white.withOpacity(0.04),
+            Colors.white.withValues(alpha: 0.08),
+            Colors.white.withValues(alpha: 0.04),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         border: Border.all(
-          color: Colors.white.withOpacity(0.12),
+          color: Colors.white.withValues(alpha: 0.12),
           width: 1,
         ),
       ),
@@ -288,7 +298,8 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
                         gradient: LinearGradient(
                           colors: [
                             _getCategoryColor(preset.category),
-                            _getCategoryColor(preset.category).withOpacity(0.7),
+                            _getCategoryColor(preset.category)
+                                .withValues(alpha: 0.7),
                           ],
                         ),
                       ),
@@ -315,7 +326,7 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
                           Text(
                             preset.description,
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.7),
+                              color: Colors.white.withValues(alpha: 0.7),
                               fontSize: 13,
                             ),
                             maxLines: 1,
@@ -325,20 +336,23 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
                       ),
                     ),
                     PopupMenuButton<String>(
-                      onSelected: (action) => _handlePresetAction(action, preset),
+                      onSelected: (action) =>
+                          _handlePresetAction(action, preset),
                       color: const Color(0xFF2A2A2A),
                       icon: Icon(
                         Icons.more_vert,
-                        color: Colors.white.withOpacity(0.7),
+                        color: Colors.white.withValues(alpha: 0.7),
                       ),
                       itemBuilder: (context) => [
                         const PopupMenuItem(
                           value: 'edit',
                           child: Row(
                             children: [
-                              Icon(Icons.edit, color: Color(0xFF00D4AA), size: 20),
+                              Icon(Icons.edit,
+                                  color: Color(0xFF00D4AA), size: 20),
                               SizedBox(width: 12),
-                              Text('Edit', style: TextStyle(color: Colors.white)),
+                              Text('Edit',
+                                  style: TextStyle(color: Colors.white)),
                             ],
                           ),
                         ),
@@ -348,7 +362,8 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
                             children: [
                               Icon(Icons.delete, color: Colors.red, size: 20),
                               SizedBox(width: 12),
-                              Text('Delete', style: TextStyle(color: Colors.red)),
+                              Text('Delete',
+                                  style: TextStyle(color: Colors.red)),
                             ],
                           ),
                         ),
@@ -361,15 +376,17 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    color: Colors.black.withOpacity(0.3),
+                    color: Colors.black.withValues(alpha: 0.3),
                   ),
                   child: Row(
                     children: [
                       _buildStatChip('${preset.totalSets} sets', Icons.repeat),
                       const SizedBox(width: 8),
-                      _buildStatChip('${preset.setDurationSeconds}s work', Icons.play_arrow),
+                      _buildStatChip('${preset.setDurationSeconds}s work',
+                          Icons.play_arrow),
                       const SizedBox(width: 8),
-                      _buildStatChip('${preset.restDurationSeconds}s rest', Icons.pause),
+                      _buildStatChip(
+                          '${preset.restDurationSeconds}s rest', Icons.pause),
                     ],
                   ),
                 ),
@@ -378,10 +395,12 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        color: _getCategoryColor(preset.category).withOpacity(0.2),
+                        color: _getCategoryColor(preset.category)
+                            .withValues(alpha: 0.2),
                       ),
                       child: Text(
                         preset.category,
@@ -395,7 +414,7 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
                     Text(
                       preset.estimatedDuration,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),
@@ -414,7 +433,7 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
@@ -425,7 +444,7 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
           Text(
             text,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.8),
+              color: Colors.white.withValues(alpha: 0.8),
               fontSize: 10,
               fontWeight: FontWeight.w500,
             ),
@@ -457,7 +476,8 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
   }
 
   void _loadPreset(PresetModel preset) {
-    final timerController = Provider.of<TimerController>(context, listen: false);
+    final timerController =
+        Provider.of<TimerController>(context, listen: false);
 
     timerController.updateTimerSettings(
       totalSets: preset.totalSets,
@@ -485,15 +505,17 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: const Color(0xFF1A1A1A),
-        title: const Text('Delete Template', style: TextStyle(color: Colors.white)),
+        title: const Text('Delete Template',
+            style: TextStyle(color: Colors.white)),
         content: Text(
           'Are you sure you want to delete "${preset.name}"? This action cannot be undone.',
-          style: TextStyle(color: Colors.white.withOpacity(0.8)),
+          style: TextStyle(color: Colors.white.withValues(alpha: 0.8)),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel', style: TextStyle(color: Colors.white70)),
+            child:
+                const Text('Cancel', style: TextStyle(color: Colors.white70)),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
@@ -516,7 +538,8 @@ class _TemplateManagementViewState extends State<TemplateManagementView> {
   }
 
   void _showSaveCurrentTemplateDialog() {
-    final timerController = Provider.of<TimerController>(context, listen: false);
+    final timerController =
+        Provider.of<TimerController>(context, listen: false);
 
     showDialog(
       context: context,
@@ -677,7 +700,8 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
         widget.onSaved?.call();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Template "${updatedTemplate.name}" updated successfully!'),
+            content: Text(
+                'Template "${updatedTemplate.name}" updated successfully!'),
             backgroundColor: const Color(0xFF00D4AA),
           ),
         );
@@ -710,7 +734,7 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
           color: const Color(0xFF1A1A1A),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: const Color(0xFF00D4AA).withOpacity(0.3),
+            color: const Color(0xFF00D4AA).withValues(alpha: 0.3),
             width: 1,
           ),
         ),
@@ -723,7 +747,7 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF00D4AA).withOpacity(0.1),
+                    const Color(0xFF00D4AA).withValues(alpha: 0.1),
                     Colors.transparent,
                   ],
                 ),
@@ -737,7 +761,7 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                   Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF00D4AA).withOpacity(0.2),
+                      color: const Color(0xFF00D4AA).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
@@ -787,23 +811,28 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _nameController,
-                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 14),
                         decoration: InputDecoration(
                           hintText: 'Enter template name',
-                          hintStyle: TextStyle(color: Colors.white.withOpacity(0.5)),
+                          hintStyle: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.5)),
                           filled: true,
-                          fillColor: Colors.white.withOpacity(0.05),
+                          fillColor: Colors.white.withValues(alpha: 0.05),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+                            borderSide: BorderSide(
+                                color: Colors.white.withValues(alpha: 0.2)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+                            borderSide: BorderSide(
+                                color: Colors.white.withValues(alpha: 0.2)),
                           ),
                           focusedBorder: const OutlineInputBorder(
                             borderRadius: BorderRadius.all(Radius.circular(10)),
-                            borderSide: BorderSide(color: Color(0xFF00D4AA), width: 2),
+                            borderSide:
+                                BorderSide(color: Color(0xFF00D4AA), width: 2),
                           ),
                           contentPadding: const EdgeInsets.all(14),
                         ),
@@ -828,24 +857,29 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _descriptionController,
-                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 14),
                         maxLines: 2,
                         decoration: InputDecoration(
                           hintText: 'Describe your workout routine...',
-                          hintStyle: TextStyle(color: Colors.white.withOpacity(0.5)),
+                          hintStyle: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.5)),
                           filled: true,
-                          fillColor: Colors.white.withOpacity(0.05),
+                          fillColor: Colors.white.withValues(alpha: 0.05),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+                            borderSide: BorderSide(
+                                color: Colors.white.withValues(alpha: 0.2)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+                            borderSide: BorderSide(
+                                color: Colors.white.withValues(alpha: 0.2)),
                           ),
                           focusedBorder: const OutlineInputBorder(
                             borderRadius: BorderRadius.all(Radius.circular(10)),
-                            borderSide: BorderSide(color: Color(0xFF00D4AA), width: 2),
+                            borderSide:
+                                BorderSide(color: Color(0xFF00D4AA), width: 2),
                           ),
                           contentPadding: const EdgeInsets.all(14),
                         ),
@@ -869,23 +903,27 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                       ),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<String>(
-                        value: _selectedCategory,
-                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        initialValue: _selectedCategory,
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 14),
                         dropdownColor: const Color(0xFF2A2A2A),
                         decoration: InputDecoration(
                           filled: true,
-                          fillColor: Colors.white.withOpacity(0.05),
+                          fillColor: Colors.white.withValues(alpha: 0.05),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+                            borderSide: BorderSide(
+                                color: Colors.white.withValues(alpha: 0.2)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+                            borderSide: BorderSide(
+                                color: Colors.white.withValues(alpha: 0.2)),
                           ),
                           focusedBorder: const OutlineInputBorder(
                             borderRadius: BorderRadius.all(Radius.circular(10)),
-                            borderSide: BorderSide(color: Color(0xFF00D4AA), width: 2),
+                            borderSide:
+                                BorderSide(color: Color(0xFF00D4AA), width: 2),
                           ),
                           contentPadding: const EdgeInsets.all(14),
                         ),
@@ -916,7 +954,8 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                       GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 4,
                           crossAxisSpacing: 6,
                           mainAxisSpacing: 6,
@@ -936,13 +975,20 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                               decoration: BoxDecoration(
                                 gradient: isSelected
                                     ? const LinearGradient(
-                                        colors: [Color(0xFF00D4AA), Color(0xFF00B4AA)],
+                                        colors: [
+                                          Color(0xFF00D4AA),
+                                          Color(0xFF00B4AA)
+                                        ],
                                       )
                                     : null,
-                                color: isSelected ? null : Colors.white.withOpacity(0.1),
+                                color: isSelected
+                                    ? null
+                                    : Colors.white.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
-                                  color: isSelected ? const Color(0xFF00D4AA) : Colors.white.withOpacity(0.2),
+                                  color: isSelected
+                                      ? const Color(0xFF00D4AA)
+                                      : Colors.white.withValues(alpha: 0.2),
                                   width: isSelected ? 2 : 1,
                                 ),
                               ),
@@ -951,7 +997,9 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                                 children: [
                                   Icon(
                                     _getIconData(iconData['name']!),
-                                    color: isSelected ? Colors.white : Colors.white70,
+                                    color: isSelected
+                                        ? Colors.white
+                                        : Colors.white70,
                                     size: 16,
                                   ),
                                   const SizedBox(height: 2),
@@ -959,8 +1007,12 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                                     iconData['label']!,
                                     style: TextStyle(
                                       fontSize: 7,
-                                      color: isSelected ? Colors.white : Colors.white70,
-                                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                                      color: isSelected
+                                          ? Colors.white
+                                          : Colors.white70,
+                                      fontWeight: isSelected
+                                          ? FontWeight.w600
+                                          : FontWeight.normal,
                                     ),
                                     textAlign: TextAlign.center,
                                     maxLines: 1,
@@ -984,7 +1036,7 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
               decoration: BoxDecoration(
                 border: Border(
                   top: BorderSide(
-                    color: Colors.white.withOpacity(0.1),
+                    color: Colors.white.withValues(alpha: 0.1),
                     width: 1,
                   ),
                 ),
@@ -993,10 +1045,13 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                 children: [
                   Expanded(
                     child: OutlinedButton(
-                      onPressed: _isLoading ? null : () => Navigator.of(context).pop(false),
+                      onPressed: _isLoading
+                          ? null
+                          : () => Navigator.of(context).pop(false),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.white70,
-                        side: BorderSide(color: Colors.white.withOpacity(0.3)),
+                        side: BorderSide(
+                            color: Colors.white.withValues(alpha: 0.3)),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -1024,7 +1079,8 @@ class _EditTemplateDialogState extends State<_EditTemplateDialog> {
                               height: 14,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                valueColor:
+                                    AlwaysStoppedAnimation<Color>(Colors.white),
                               ),
                             )
                           : const Text('Update Template'),

@@ -11,7 +11,8 @@ class WorkoutHistoryView extends StatefulWidget {
   State<WorkoutHistoryView> createState() => _WorkoutHistoryViewState();
 }
 
-class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTickerProviderStateMixin {
+class _WorkoutHistoryViewState extends State<WorkoutHistoryView>
+    with SingleTickerProviderStateMixin {
   final WorkoutSessionService _sessionService = WorkoutSessionService();
   late TabController _tabController;
 
@@ -79,7 +80,8 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
         case 'This Week':
           filteredSessions = await _sessionService.getThisWeeksWorkouts();
           final now = DateTime.now();
-          final startOfWeek = DateTime(now.year, now.month, now.day - now.weekday + 1);
+          final startOfWeek =
+              DateTime(now.year, now.month, now.day - now.weekday + 1);
           filteredStats = await _sessionService.getWorkoutStatistics(
             startDate: startOfWeek,
             endDate: now,
@@ -189,13 +191,13 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                const Color(0xFFFF6B35).withOpacity(0.15),
-                const Color(0xFFFF8E53).withOpacity(0.08),
+                const Color(0xFFFF6B35).withValues(alpha: 0.15),
+                const Color(0xFFFF8E53).withValues(alpha: 0.08),
               ],
             ),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: const Color(0xFFFF6B35).withOpacity(0.3),
+              color: const Color(0xFFFF6B35).withValues(alpha: 0.3),
               width: 1,
             ),
           ),
@@ -204,7 +206,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF6B35).withOpacity(0.2),
+                  color: const Color(0xFFFF6B35).withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
                 child: const Text(
@@ -220,7 +222,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
                     Text(
                       'Current Streak',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.8),
+                        color: Colors.white.withValues(alpha: 0.8),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
@@ -239,12 +241,13 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
               ),
               if (streak >= 7)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFD700).withOpacity(0.2),
+                    color: const Color(0xFFFFD700).withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: const Color(0xFFFFD700).withOpacity(0.5),
+                      color: const Color(0xFFFFD700).withValues(alpha: 0.5),
                     ),
                   ),
                   child: const Row(
@@ -290,13 +293,14 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
                 selected: isSelected,
                 onSelected: (_) => _filterSessions(filter),
                 backgroundColor: const Color(0xFF2A2A2A),
-                selectedColor: const Color(0xFF00D4AA).withOpacity(0.2),
+                selectedColor: const Color(0xFF00D4AA).withValues(alpha: 0.2),
                 labelStyle: TextStyle(
                   color: isSelected ? const Color(0xFF00D4AA) : Colors.white70,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 ),
                 side: BorderSide(
-                  color: isSelected ? const Color(0xFF00D4AA) : Colors.transparent,
+                  color:
+                      isSelected ? const Color(0xFF00D4AA) : Colors.transparent,
                 ),
               ),
             );
@@ -329,7 +333,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
-          color: _getStatusColor(session.status).withOpacity(0.3),
+          color: _getStatusColor(session.status).withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -451,7 +455,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: _getStatusColor(status).withOpacity(0.2),
+        color: _getStatusColor(status).withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: _getStatusColor(status),
@@ -613,14 +617,15 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
     );
   }
 
-  Widget _buildStatCard(String title, String value, IconData icon, Color color) {
+  Widget _buildStatCard(
+      String title, String value, IconData icon, Color color) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: const Color(0xFF1A1A1A),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: color.withOpacity(0.3),
+          color: color.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -721,7 +726,20 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
   }
 
   String _formatDateTime(DateTime dateTime) {
-    final months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
 
     return '${months[dateTime.month - 1]} ${dateTime.day}, ${dateTime.year} • ${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}';
   }
@@ -743,7 +761,8 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
   }
 
   Widget _buildWorkoutFrequencyChart() {
-    final frequency = _advancedAnalytics!['workoutFrequency'] as Map<String, int>;
+    final frequency =
+        _advancedAnalytics!['workoutFrequency'] as Map<String, int>;
     if (frequency.isEmpty) return const SizedBox();
 
     return Container(
@@ -752,7 +771,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
         color: const Color(0xFF1A1A1A),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00D4AA).withOpacity(0.2),
+          color: const Color(0xFF00D4AA).withValues(alpha: 0.2),
         ),
       ),
       child: Column(
@@ -772,13 +791,26 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
             child: BarChart(
               BarChartData(
                 alignment: BarChartAlignment.spaceAround,
-                maxY: frequency.values.isNotEmpty ? frequency.values.reduce((a, b) => a > b ? a : b).toDouble() * 1.2 : 10,
+                maxY: frequency.values.isNotEmpty
+                    ? frequency.values
+                            .reduce((a, b) => a > b ? a : b)
+                            .toDouble() *
+                        1.2
+                    : 10,
                 barTouchData: BarTouchData(
                   enabled: true,
                   touchTooltipData: BarTouchTooltipData(
                     tooltipBgColor: const Color(0xFF2A2A2A),
                     getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                      final days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                      final days = [
+                        'Mon',
+                        'Tue',
+                        'Wed',
+                        'Thu',
+                        'Fri',
+                        'Sat',
+                        'Sun'
+                      ];
                       return BarTooltipItem(
                         '${days[group.x]}: ${rod.toY.round()} workouts',
                         const TextStyle(color: Colors.white, fontSize: 14),
@@ -788,19 +820,30 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
                 ),
                 titlesData: FlTitlesData(
                   show: true,
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
+                  topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
                       getTitlesWidget: (value, meta) {
-                        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                        const days = [
+                          'Mon',
+                          'Tue',
+                          'Wed',
+                          'Thu',
+                          'Fri',
+                          'Sat',
+                          'Sun'
+                        ];
                         if (value.toInt() >= 0 && value.toInt() < days.length) {
                           return Padding(
                             padding: const EdgeInsets.only(top: 8),
                             child: Text(
                               days[value.toInt()],
-                              style: const TextStyle(color: Colors.white70, fontSize: 12),
+                              style: const TextStyle(
+                                  color: Colors.white70, fontSize: 12),
                             ),
                           );
                         }
@@ -816,7 +859,8 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
                       getTitlesWidget: (value, meta) {
                         return Text(
                           value.toInt().toString(),
-                          style: const TextStyle(color: Colors.white70, fontSize: 12),
+                          style: const TextStyle(
+                              color: Colors.white70, fontSize: 12),
                         );
                       },
                     ),
@@ -834,7 +878,15 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
   }
 
   List<BarChartGroupData> _buildBarGroups(Map<String, int> frequency) {
-    const dayOrder = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const dayOrder = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday'
+    ];
     return dayOrder.asMap().entries.map((entry) {
       final index = entry.key;
       final day = entry.value;
@@ -872,11 +924,11 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF00D4AA).withOpacity(0.2),
+          color: const Color(0xFF00D4AA).withValues(alpha: 0.2),
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00D4AA).withOpacity(0.1),
+            color: const Color(0xFF00D4AA).withValues(alpha: 0.1),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -890,7 +942,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00D4AA).withOpacity(0.2),
+                  color: const Color(0xFF00D4AA).withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
@@ -926,9 +978,9 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
                     height: 140,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white.withOpacity(0.05),
+                      color: Colors.white.withValues(alpha: 0.05),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.1),
+                        color: Colors.white.withValues(alpha: 0.1),
                         width: 2,
                       ),
                     ),
@@ -972,7 +1024,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
                       Text(
                         'Consistent',
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.7),
+                          color: Colors.white.withValues(alpha: 0.7),
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
@@ -1001,7 +1053,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
                 ),
                 Container(
                   width: 1,
-                  color: Colors.white.withOpacity(0.1),
+                  color: Colors.white.withValues(alpha: 0.1),
                   margin: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 Expanded(
@@ -1009,12 +1061,12 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
                     'Total Days',
                     totalDays.toString(),
                     Icons.calendar_today,
-                    Colors.white.withOpacity(0.7),
+                    Colors.white.withValues(alpha: 0.7),
                   ),
                 ),
                 Container(
                   width: 1,
-                  color: Colors.white.withOpacity(0.1),
+                  color: Colors.white.withValues(alpha: 0.1),
                   margin: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 Expanded(
@@ -1035,10 +1087,12 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: _getConsistencyMessageColor(consistency).withOpacity(0.1),
+              color: _getConsistencyMessageColor(consistency)
+                  .withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: _getConsistencyMessageColor(consistency).withOpacity(0.3),
+                color: _getConsistencyMessageColor(consistency)
+                    .withValues(alpha: 0.3),
               ),
             ),
             child: Row(
@@ -1053,7 +1107,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
                   child: Text(
                     _getConsistencyMessage(consistency),
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white.withValues(alpha: 0.9),
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                     ),
@@ -1067,7 +1121,8 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
     );
   }
 
-  Widget _buildConsistencyStatItem(String label, String value, IconData icon, Color color) {
+  Widget _buildConsistencyStatItem(
+      String label, String value, IconData icon, Color color) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
@@ -1091,7 +1146,7 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
         Text(
           label,
           style: TextStyle(
-            color: Colors.white.withOpacity(0.7),
+            color: Colors.white.withValues(alpha: 0.7),
             fontSize: 12,
             fontWeight: FontWeight.w500,
           ),
@@ -1164,7 +1219,10 @@ class _WorkoutHistoryViewState extends State<WorkoutHistoryView> with SingleTick
             ),
             Text(
               value,
-              style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold),
             ),
           ],
         ),

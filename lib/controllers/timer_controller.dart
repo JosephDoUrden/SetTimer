@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -49,7 +48,8 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
     bool clearPreset = true, // Add flag to control preset clearing
   }) {
     // Only update if timer is not running
-    if (_timer.state != TimerState.running && _timer.state != TimerState.resting) {
+    if (_timer.state != TimerState.running &&
+        _timer.state != TimerState.resting) {
       final newSetDuration = setDurationSeconds ?? _timer.setDurationSeconds;
 
       _timer = _timer.copyWith(
@@ -57,18 +57,25 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
         setDurationSeconds: newSetDuration,
         restDurationSeconds: restDurationSeconds,
         restAfterSets: restAfterSets,
-        remainingSeconds: _timer.state == TimerState.idle ? newSetDuration : _timer.remainingSeconds,
+        remainingSeconds: _timer.state == TimerState.idle
+            ? newSetDuration
+            : _timer.remainingSeconds,
         currentSet: _timer.state == TimerState.idle ? 1 : _timer.currentSet,
-        isInRestPeriod: _timer.state == TimerState.idle ? false : _timer.isInRestPeriod,
+        isInRestPeriod:
+            _timer.state == TimerState.idle ? false : _timer.isInRestPeriod,
       );
 
       // Clear preset when settings are manually changed (unless called from loadPreset)
       if (clearPreset && _currentPreset != null) {
         // Check if the settings still match the current preset
-        bool settingsMatch = (totalSets ?? _timer.totalSets) == _currentPreset!.totalSets &&
-            (setDurationSeconds ?? _timer.setDurationSeconds) == _currentPreset!.setDurationSeconds &&
-            (restDurationSeconds ?? _timer.restDurationSeconds) == _currentPreset!.restDurationSeconds &&
-            (restAfterSets ?? _timer.restAfterSets) == _currentPreset!.restAfterSets;
+        bool settingsMatch =
+            (totalSets ?? _timer.totalSets) == _currentPreset!.totalSets &&
+                (setDurationSeconds ?? _timer.setDurationSeconds) ==
+                    _currentPreset!.setDurationSeconds &&
+                (restDurationSeconds ?? _timer.restDurationSeconds) ==
+                    _currentPreset!.restDurationSeconds &&
+                (restAfterSets ?? _timer.restAfterSets) ==
+                    _currentPreset!.restAfterSets;
 
         if (!settingsMatch) {
           clearCurrentPreset();
@@ -129,7 +136,8 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
       // Enable wakelock to prevent screen from sleeping during workout
       try {
         await WakelockPlus.enable();
-        print('🔒 Screen wakelock enabled - screen will stay on during workout');
+        print(
+            '🔒 Screen wakelock enabled - screen will stay on during workout');
       } catch (e) {
         print('⚠️ Failed to enable wakelock: $e');
       }
@@ -143,7 +151,8 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void pauseTimer() async {
-    if (_timer.state == TimerState.running || _timer.state == TimerState.resting) {
+    if (_timer.state == TimerState.running ||
+        _timer.state == TimerState.resting) {
       _countdownTimer?.cancel();
       _timer = _timer.copyWith(state: TimerState.paused);
 
@@ -287,7 +296,8 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
       await _sessionService.completeSession();
 
       // Update achievements and check for new unlocks
-      final newlyUnlocked = await _achievementService.updateAchievementProgress();
+      final newlyUnlocked =
+          await _achievementService.updateAchievementProgress();
 
       // Show achievement notifications if any achievements were unlocked
       if (newlyUnlocked.isNotEmpty) {
@@ -327,7 +337,8 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void _handleAppPaused() async {
-    if (_timer.state == TimerState.running || _timer.state == TimerState.resting) {
+    if (_timer.state == TimerState.running ||
+        _timer.state == TimerState.resting) {
       _pausedAt = DateTime.now();
       await _sessionService.pauseSession();
       print('📱 App paused - Timer will continue in background');
@@ -335,7 +346,9 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void _handleAppResumed() async {
-    if (_pausedAt != null && (_timer.state == TimerState.running || _timer.state == TimerState.resting)) {
+    if (_pausedAt != null &&
+        (_timer.state == TimerState.running ||
+            _timer.state == TimerState.resting)) {
       final pauseDuration = DateTime.now().difference(_pausedAt!);
       final secondsPassed = pauseDuration.inSeconds;
 
@@ -344,7 +357,8 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
       }
 
       // Re-enable wakelock when resuming active timer
-      if (_timer.state == TimerState.running || _timer.state == TimerState.resting) {
+      if (_timer.state == TimerState.running ||
+          _timer.state == TimerState.resting) {
         try {
           await WakelockPlus.enable();
           print('🔒 Screen wakelock re-enabled after app resume');
@@ -355,7 +369,8 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
 
       await _sessionService.resumeSession();
       _pausedAt = null;
-      print('📱 App resumed - Timer synced after ${secondsPassed}s in background');
+      print(
+          '📱 App resumed - Timer synced after ${secondsPassed}s in background');
     }
   }
 
@@ -457,12 +472,12 @@ class TimerController extends ChangeNotifier with WidgetsBindingObserver {
     _backgroundService.disableBackgroundMode();
     _sessionService.dispose();
     WidgetsBinding.instance.removeObserver(this);
-    
+
     // Ensure wakelock is disabled when disposing
     WakelockPlus.disable().catchError((e) {
       print('⚠️ Failed to disable wakelock during dispose: $e');
     });
-    
+
     super.dispose();
   }
 }
