@@ -9,7 +9,8 @@ class AudioSettingsView extends StatefulWidget {
   State<AudioSettingsView> createState() => _AudioSettingsViewState();
 }
 
-class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProviderStateMixin {
+class _AudioSettingsViewState extends State<AudioSettingsView>
+    with TickerProviderStateMixin {
   final AudioService _audioService = AudioService();
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
@@ -94,12 +95,12 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  Colors.white.withOpacity(0.12),
-                  Colors.white.withOpacity(0.06),
+                  Colors.white.withValues(alpha: 0.12),
+                  Colors.white.withValues(alpha: 0.06),
                 ],
               ),
               border: Border.all(
-                color: Colors.white.withOpacity(0.15),
+                color: Colors.white.withValues(alpha: 0.15),
                 width: 1,
               ),
             ),
@@ -128,7 +129,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
                 Text(
                   'Customize your workout audio experience',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 14,
                   ),
                 ),
@@ -142,8 +143,8 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF00D4AA).withOpacity(0.2),
-                  const Color(0xFF00D4AA).withOpacity(0.1),
+                  const Color(0xFF00D4AA).withValues(alpha: 0.2),
+                  const Color(0xFF00D4AA).withValues(alpha: 0.1),
                 ],
               ),
             ),
@@ -197,28 +198,30 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
         gradient: isSelected
             ? LinearGradient(
                 colors: [
-                  color.withOpacity(0.2),
-                  color.withOpacity(0.1),
+                  color.withValues(alpha: 0.2),
+                  color.withValues(alpha: 0.1),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               )
             : LinearGradient(
                 colors: [
-                  Colors.white.withOpacity(0.08),
-                  Colors.white.withOpacity(0.04),
+                  Colors.white.withValues(alpha: 0.08),
+                  Colors.white.withValues(alpha: 0.04),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
         border: Border.all(
-          color: isSelected ? color.withOpacity(0.5) : Colors.white.withOpacity(0.12),
+          color: isSelected
+              ? color.withValues(alpha: 0.5)
+              : Colors.white.withValues(alpha: 0.12),
           width: isSelected ? 2 : 1,
         ),
         boxShadow: isSelected
             ? [
                 BoxShadow(
-                  color: color.withOpacity(0.3),
+                  color: color.withValues(alpha: 0.3),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -243,11 +246,11 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
-                      colors: [color, color.withOpacity(0.7)],
+                      colors: [color, color.withValues(alpha: 0.7)],
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: color.withOpacity(0.4),
+                        color: color.withValues(alpha: 0.4),
                         blurRadius: 6,
                         offset: const Offset(0, 2),
                       ),
@@ -281,7 +284,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
                   child: Text(
                     pack.description,
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.6),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 9,
                     ),
                     textAlign: TextAlign.center,
@@ -295,7 +298,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
                 Text(
                   _audioService.getSoundPackInfo(pack)['intensity'] ?? '',
                   style: TextStyle(
-                    color: _getSoundPackColor(pack).withOpacity(0.8),
+                    color: _getSoundPackColor(pack).withValues(alpha: 0.8),
                     fontSize: 8,
                     fontWeight: FontWeight.w600,
                   ),
@@ -308,10 +311,11 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
                 if (isSelected) ...[
                   const SizedBox(height: 4),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
-                      color: color.withOpacity(0.2),
+                      color: color.withValues(alpha: 0.2),
                     ),
                     child: Text(
                       'ACTIVE',
@@ -348,14 +352,14 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               colors: [
-                Colors.white.withOpacity(0.08),
-                Colors.white.withOpacity(0.04),
+                Colors.white.withValues(alpha: 0.08),
+                Colors.white.withValues(alpha: 0.04),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             border: Border.all(
-              color: Colors.white.withOpacity(0.12),
+              color: Colors.white.withValues(alpha: 0.12),
               width: 1,
             ),
           ),
@@ -415,7 +419,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
               height: 32,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: color.withOpacity(0.2),
+                color: color.withValues(alpha: 0.2),
               ),
               child: Icon(
                 icon,
@@ -438,7 +442,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
-                color: color.withOpacity(0.2),
+                color: color.withValues(alpha: 0.2),
               ),
               child: Text(
                 '${(value * 100).round()}%',
@@ -455,9 +459,9 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
         SliderTheme(
           data: SliderTheme.of(context).copyWith(
             activeTrackColor: color,
-            inactiveTrackColor: Colors.white.withOpacity(0.2),
+            inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
             thumbColor: color,
-            overlayColor: color.withOpacity(0.2),
+            overlayColor: color.withValues(alpha: 0.2),
             trackHeight: 4,
             thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
           ),
@@ -482,14 +486,14 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
         borderRadius: BorderRadius.circular(12),
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF00D4AA).withOpacity(0.1),
-            const Color(0xFF00D4AA).withOpacity(0.05),
+            const Color(0xFF00D4AA).withValues(alpha: 0.1),
+            const Color(0xFF00D4AA).withValues(alpha: 0.05),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         border: Border.all(
-          color: const Color(0xFF00D4AA).withOpacity(0.3),
+          color: const Color(0xFF00D4AA).withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -500,7 +504,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
             height: 36,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF00D4AA).withOpacity(0.2),
+              color: const Color(0xFF00D4AA).withValues(alpha: 0.2),
             ),
             child: const Icon(
               Icons.volume_up,
@@ -524,7 +528,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
                 Text(
                   'Reset to optimized loud settings',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 12,
                   ),
                 ),
@@ -535,10 +539,10 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
             onPressed: () async {
               await _audioService.resetVolumeToDefaults();
               setState(() {});
-              
+
               // Play test sound to demonstrate new volume
               await _audioService.testSound(SoundType.setEnd);
-              
+
               // Show feedback
               HapticFeedback.lightImpact();
               ScaffoldMessenger.of(context).showSnackBar(
@@ -587,14 +591,14 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               colors: [
-                Colors.white.withOpacity(0.08),
-                Colors.white.withOpacity(0.04),
+                Colors.white.withValues(alpha: 0.08),
+                Colors.white.withValues(alpha: 0.04),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             border: Border.all(
-              color: Colors.white.withOpacity(0.12),
+              color: Colors.white.withValues(alpha: 0.12),
               width: 1,
             ),
           ),
@@ -639,7 +643,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
           height: 40,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: color.withOpacity(0.2),
+            color: color.withValues(alpha: 0.2),
           ),
           child: Icon(
             icon,
@@ -663,7 +667,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
               Text(
                 subtitle,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 13,
                 ),
               ),
@@ -678,10 +682,10 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
             // Then update UI state
             setState(() {});
           },
-          activeColor: color,
-          activeTrackColor: color.withOpacity(0.3),
-          inactiveThumbColor: Colors.white.withOpacity(0.5),
-          inactiveTrackColor: Colors.white.withOpacity(0.2),
+          activeThumbColor: color,
+          activeTrackColor: color.withValues(alpha: 0.3),
+          inactiveThumbColor: Colors.white.withValues(alpha: 0.5),
+          inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
         ),
       ],
     );
@@ -703,14 +707,14 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               colors: [
-                Colors.white.withOpacity(0.08),
-                Colors.white.withOpacity(0.04),
+                Colors.white.withValues(alpha: 0.08),
+                Colors.white.withValues(alpha: 0.04),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             border: Border.all(
-              color: Colors.white.withOpacity(0.12),
+              color: Colors.white.withValues(alpha: 0.12),
               width: 1,
             ),
           ),
@@ -788,12 +792,12 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
         borderRadius: BorderRadius.circular(12),
         gradient: LinearGradient(
           colors: [
-            color.withOpacity(0.2),
-            color.withOpacity(0.1),
+            color.withValues(alpha: 0.2),
+            color.withValues(alpha: 0.1),
           ],
         ),
         border: Border.all(
-          color: color.withOpacity(0.3),
+          color: color.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -836,8 +840,8 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
             shape: BoxShape.circle,
             gradient: LinearGradient(
               colors: [
-                const Color(0xFF00D4AA).withOpacity(0.2),
-                const Color(0xFF00D4AA).withOpacity(0.1),
+                const Color(0xFF00D4AA).withValues(alpha: 0.2),
+                const Color(0xFF00D4AA).withValues(alpha: 0.1),
               ],
             ),
           ),
@@ -863,7 +867,7 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
               Text(
                 subtitle,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 13,
                 ),
               ),
@@ -876,13 +880,14 @@ class _AudioSettingsViewState extends State<AudioSettingsView> with TickerProvid
 
   Color _getSoundPackColor(SoundPack pack) {
     final colorString = _audioService.getSoundPackColor(pack);
-    return Color(int.parse(colorString.substring(1, 7), radix: 16) + 0xFF000000);
+    return Color(
+        int.parse(colorString.substring(1, 7), radix: 16) + 0xFF000000);
   }
 
   Future<void> _selectSoundPack(SoundPack pack) async {
     // Save the sound pack setting first
     await _audioService.setSoundPack(pack);
-    
+
     // Update UI state
     setState(() {});
 

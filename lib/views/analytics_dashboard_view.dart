@@ -11,7 +11,8 @@ class AnalyticsDashboardView extends StatefulWidget {
   State<AnalyticsDashboardView> createState() => _AnalyticsDashboardViewState();
 }
 
-class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with SingleTickerProviderStateMixin {
+class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final WorkoutSessionService _sessionService = WorkoutSessionService();
   final AchievementService _achievementService = AchievementService();
@@ -39,7 +40,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
 
     try {
       final analytics = await _sessionService.getAdvancedAnalytics();
-      final intensityAnalysis = await _sessionService.getWorkoutIntensityAnalysis();
+      final intensityAnalysis =
+          await _sessionService.getWorkoutIntensityAnalysis();
       final streak = await _sessionService.getWorkoutStreak();
 
       setState(() {
@@ -102,7 +104,9 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
   }
 
   Widget _buildOverviewTab() {
-    if (_analytics == null) return const Center(child: Text('No data available'));
+    if (_analytics == null) {
+      return const Center(child: Text('No data available'));
+    }
 
     return RefreshIndicator(
       onRefresh: _loadData,
@@ -147,15 +151,15 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFFFF6B35).withOpacity(0.8),
-            const Color(0xFFFF8E53).withOpacity(0.6),
-            const Color(0xFFFFB366).withOpacity(0.4),
+            const Color(0xFFFF6B35).withValues(alpha: 0.8),
+            const Color(0xFFFF8E53).withValues(alpha: 0.6),
+            const Color(0xFFFFB366).withValues(alpha: 0.4),
           ],
         ),
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFFF6B35).withOpacity(0.3),
+            color: const Color(0xFFFF6B35).withValues(alpha: 0.3),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -170,11 +174,11 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.white.withOpacity(0.3),
+                      color: Colors.white.withValues(alpha: 0.3),
                       blurRadius: 15,
                       spreadRadius: 2,
                     ),
@@ -240,7 +244,7 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.15),
+        color: Colors.white.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -278,15 +282,20 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
       crossAxisSpacing: 16,
       mainAxisSpacing: 16,
       children: [
-        _buildStatCard('Total Workouts', '$totalWorkouts', Icons.fitness_center, const Color(0xFF00D4AA)),
-        _buildStatCard('Total Time', _formatDuration(totalTime), Icons.timer, const Color(0xFF2196F3)),
-        _buildStatCard('Avg Completion', '${avgCompletion.toInt()}%', Icons.check_circle, const Color(0xFF4CAF50)),
-        _buildStatCard('Consistency', '${consistency.toInt()}%', Icons.trending_up, const Color(0xFFFF9800)),
+        _buildStatCard('Total Workouts', '$totalWorkouts', Icons.fitness_center,
+            const Color(0xFF00D4AA)),
+        _buildStatCard('Total Time', _formatDuration(totalTime), Icons.timer,
+            const Color(0xFF2196F3)),
+        _buildStatCard('Avg Completion', '${avgCompletion.toInt()}%',
+            Icons.check_circle, const Color(0xFF4CAF50)),
+        _buildStatCard('Consistency', '${consistency.toInt()}%',
+            Icons.trending_up, const Color(0xFFFF9800)),
       ],
     );
   }
 
-  Widget _buildStatCard(String title, String value, IconData icon, Color color) {
+  Widget _buildStatCard(
+      String title, String value, IconData icon, Color color) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -299,7 +308,7 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
           ],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.2)),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,7 +320,7 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
               Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(Icons.trending_up, color: color, size: 16),
@@ -330,7 +339,7 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
           Text(
             title,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.white.withValues(alpha: 0.7),
               fontSize: 12,
             ),
           ),
@@ -373,23 +382,39 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
             child: BarChart(
               BarChartData(
                 alignment: BarChartAlignment.spaceAround,
-                maxY: frequency.values.isNotEmpty ? frequency.values.reduce((a, b) => a > b ? a : b).toDouble() * 1.2 : 10,
+                maxY: frequency.values.isNotEmpty
+                    ? frequency.values
+                            .reduce((a, b) => a > b ? a : b)
+                            .toDouble() *
+                        1.2
+                    : 10,
                 barTouchData: BarTouchData(enabled: true),
                 titlesData: FlTitlesData(
                   show: true,
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
+                  topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
                       getTitlesWidget: (value, meta) {
-                        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                        const days = [
+                          'Mon',
+                          'Tue',
+                          'Wed',
+                          'Thu',
+                          'Fri',
+                          'Sat',
+                          'Sun'
+                        ];
                         if (value.toInt() >= 0 && value.toInt() < days.length) {
                           return Padding(
                             padding: const EdgeInsets.only(top: 8),
                             child: Text(
                               days[value.toInt()],
-                              style: const TextStyle(color: Colors.white70, fontSize: 12),
+                              style: const TextStyle(
+                                  color: Colors.white70, fontSize: 12),
                             ),
                           );
                         }
@@ -405,7 +430,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                       getTitlesWidget: (value, meta) {
                         return Text(
                           value.toInt().toString(),
-                          style: const TextStyle(color: Colors.white70, fontSize: 12),
+                          style: const TextStyle(
+                              color: Colors.white70, fontSize: 12),
                         );
                       },
                     ),
@@ -423,7 +449,15 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
   }
 
   List<BarChartGroupData> _buildBarGroups(Map<String, int> frequency) {
-    const dayOrder = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const dayOrder = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday'
+    ];
     return dayOrder.asMap().entries.map((entry) {
       final index = entry.key;
       final day = entry.value;
@@ -444,7 +478,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
   }
 
   Widget _buildTimeOfDayChart() {
-    final timeDistribution = _analytics!['timeOfDayDistribution'] as Map<String, int>;
+    final timeDistribution =
+        _analytics!['timeOfDayDistribution'] as Map<String, int>;
     if (timeDistribution.isEmpty) return const SizedBox();
 
     return Container(
@@ -560,7 +595,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
     final presets = _analytics!['mostUsedPresets'] as Map<String, int>;
     if (presets.isEmpty) return const SizedBox();
 
-    final sortedPresets = presets.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    final sortedPresets = presets.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -594,12 +630,14 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                     Expanded(
                       child: Text(
                         entry.key,
-                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 14),
                       ),
                     ),
                     Text(
                       '${entry.value} uses',
-                      style: const TextStyle(color: Colors.white70, fontSize: 14),
+                      style:
+                          const TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                   ],
                 ),
@@ -610,7 +648,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
   }
 
   Widget _buildMonthlyProgressChart() {
-    final monthlyProgress = _analytics!['monthlyProgress'] as Map<String, Map<String, dynamic>>;
+    final monthlyProgress =
+        _analytics!['monthlyProgress'] as Map<String, Map<String, dynamic>>;
     if (monthlyProgress.isEmpty) return const SizedBox();
 
     return Container(
@@ -644,22 +683,26 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
               LineChartData(
                 gridData: const FlGridData(show: false),
                 titlesData: FlTitlesData(
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
+                  topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
                       reservedSize: 30,
                       getTitlesWidget: (value, meta) {
                         final months = monthlyProgress.keys.toList();
-                        if (value.toInt() >= 0 && value.toInt() < months.length) {
+                        if (value.toInt() >= 0 &&
+                            value.toInt() < months.length) {
                           final monthKey = months[value.toInt()];
                           final parts = monthKey.split('-');
                           return Padding(
                             padding: const EdgeInsets.only(top: 8),
                             child: Text(
                               '${parts[1]}/${parts[0].substring(2)}',
-                              style: const TextStyle(color: Colors.white70, fontSize: 10),
+                              style: const TextStyle(
+                                  color: Colors.white70, fontSize: 10),
                             ),
                           );
                         }
@@ -674,7 +717,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                       getTitlesWidget: (value, meta) {
                         return Text(
                           value.toInt().toString(),
-                          style: const TextStyle(color: Colors.white70, fontSize: 12),
+                          style: const TextStyle(
+                              color: Colors.white70, fontSize: 12),
                         );
                       },
                     ),
@@ -690,7 +734,7 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                     dotData: const FlDotData(show: true),
                     belowBarData: BarAreaData(
                       show: true,
-                      color: const Color(0xFF00D4AA).withOpacity(0.2),
+                      color: const Color(0xFF00D4AA).withValues(alpha: 0.2),
                     ),
                   ),
                 ],
@@ -702,8 +746,10 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
     );
   }
 
-  List<FlSpot> _buildMonthlySpots(Map<String, Map<String, dynamic>> monthlyProgress) {
-    final sortedEntries = monthlyProgress.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+  List<FlSpot> _buildMonthlySpots(
+      Map<String, Map<String, dynamic>> monthlyProgress) {
+    final sortedEntries = monthlyProgress.entries.toList()
+      ..sort((a, b) => a.key.compareTo(b.key));
 
     return sortedEntries.asMap().entries.map((entry) {
       final index = entry.key;
@@ -819,7 +865,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                 child: LinearProgressIndicator(
                   value: consistency / 100,
                   backgroundColor: Colors.white24,
-                  valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF00D4AA)),
+                  valueColor:
+                      const AlwaysStoppedAnimation<Color>(Color(0xFF00D4AA)),
                 ),
               ),
               const SizedBox(width: 16),
@@ -949,7 +996,9 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
   }
 
   Widget _buildProgressTab() {
-    if (_analytics == null) return const Center(child: Text('No data available'));
+    if (_analytics == null) {
+      return const Center(child: Text('No data available'));
+    }
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -1028,7 +1077,9 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
         final isCompleted = _currentStreak >= milestone;
         final isNext = !isCompleted &&
             (_currentStreak < milestone) &&
-            (milestones.indexOf(milestone) == 0 || _currentStreak >= milestones[milestones.indexOf(milestone) - 1]);
+            (milestones.indexOf(milestone) == 0 ||
+                _currentStreak >=
+                    milestones[milestones.indexOf(milestone) - 1]);
 
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
@@ -1041,10 +1092,12 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                   color: isCompleted
                       ? const Color(0xFFFF6B35)
                       : isNext
-                          ? const Color(0xFFFF6B35).withOpacity(0.3)
-                          : Colors.grey.withOpacity(0.2),
+                          ? const Color(0xFFFF6B35).withValues(alpha: 0.3)
+                          : Colors.grey.withValues(alpha: 0.2),
                   shape: BoxShape.circle,
-                  border: isNext ? Border.all(color: const Color(0xFFFF6B35), width: 2) : null,
+                  border: isNext
+                      ? Border.all(color: const Color(0xFFFF6B35), width: 2)
+                      : null,
                 ),
                 child: Center(
                   child: isCompleted
@@ -1052,7 +1105,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                       : Text(
                           '$milestone',
                           style: TextStyle(
-                            color: isNext ? const Color(0xFFFF6B35) : Colors.grey,
+                            color:
+                                isNext ? const Color(0xFFFF6B35) : Colors.grey,
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
@@ -1069,7 +1123,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                       style: TextStyle(
                         color: isCompleted ? Colors.white : Colors.white70,
                         fontSize: 16,
-                        fontWeight: isCompleted ? FontWeight.bold : FontWeight.normal,
+                        fontWeight:
+                            isCompleted ? FontWeight.bold : FontWeight.normal,
                       ),
                     ),
                     if (isNext)
@@ -1126,7 +1181,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
       future: _achievementService.getAchievementsByType(AchievementType.streak),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator(color: Color(0xFF00D4AA)));
+          return const Center(
+              child: CircularProgressIndicator(color: Color(0xFF00D4AA)));
         }
 
         final streakAchievements = snapshot.data!;
@@ -1138,12 +1194,13 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                const Color(0xFFFF6B35).withOpacity(0.1),
-                const Color(0xFFFF8E53).withOpacity(0.05),
+                const Color(0xFFFF6B35).withValues(alpha: 0.1),
+                const Color(0xFFFF8E53).withValues(alpha: 0.05),
               ],
             ),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFFF6B35).withOpacity(0.3)),
+            border: Border.all(
+                color: const Color(0xFFFF6B35).withValues(alpha: 0.3)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1166,7 +1223,8 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                 ],
               ),
               const SizedBox(height: 16),
-              ...streakAchievements.map((achievement) => _buildStreakAchievementCard(achievement)),
+              ...streakAchievements.map(
+                  (achievement) => _buildStreakAchievementCard(achievement)),
             ],
           ),
         );
@@ -1184,9 +1242,13 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isUnlocked ? const Color(0xFFFF6B35).withOpacity(0.2) : Colors.white.withOpacity(0.05),
+        color: isUnlocked
+            ? const Color(0xFFFF6B35).withValues(alpha: 0.2)
+            : Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(12),
-        border: isUnlocked ? Border.all(color: const Color(0xFFFF6B35).withOpacity(0.5)) : Border.all(color: Colors.white.withOpacity(0.1)),
+        border: isUnlocked
+            ? Border.all(color: const Color(0xFFFF6B35).withValues(alpha: 0.5))
+            : Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),
       child: Row(
         children: [
@@ -1194,7 +1256,9 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
             width: 50,
             height: 50,
             decoration: BoxDecoration(
-              color: isUnlocked ? achievement.color : Colors.grey.withOpacity(0.3),
+              color: isUnlocked
+                  ? achievement.color
+                  : Colors.grey.withValues(alpha: 0.3),
               shape: BoxShape.circle,
             ),
             child: Center(
@@ -1223,7 +1287,7 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                 Text(
                   achievement.description,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 12,
                   ),
                 ),
@@ -1231,7 +1295,7 @@ class _AnalyticsDashboardViewState extends State<AnalyticsDashboardView> with Si
                 if (!isUnlocked) ...[
                   LinearProgressIndicator(
                     value: progressPercentage / 100,
-                    backgroundColor: Colors.white.withOpacity(0.1),
+                    backgroundColor: Colors.white.withValues(alpha: 0.1),
                     valueColor: const AlwaysStoppedAnimation<Color>(
                       Color(0xFFFF6B35),
                     ),

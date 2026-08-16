@@ -15,11 +15,15 @@ class AchievementService {
   final DatabaseService _databaseService = DatabaseService();
   final WorkoutSessionService _sessionService = WorkoutSessionService();
 
-  final StreamController<Achievement> _achievementUnlockedController = StreamController<Achievement>.broadcast();
-  Stream<Achievement> get achievementUnlocked => _achievementUnlockedController.stream;
+  final StreamController<Achievement> _achievementUnlockedController =
+      StreamController<Achievement>.broadcast();
+  Stream<Achievement> get achievementUnlocked =>
+      _achievementUnlockedController.stream;
 
-  final StreamController<List<Achievement>> _achievementProgressController = StreamController<List<Achievement>>.broadcast();
-  Stream<List<Achievement>> get achievementProgress => _achievementProgressController.stream;
+  final StreamController<List<Achievement>> _achievementProgressController =
+      StreamController<List<Achievement>>.broadcast();
+  Stream<List<Achievement>> get achievementProgress =>
+      _achievementProgressController.stream;
 
   List<Achievement> _achievements = [];
   bool _isInitialized = false;
@@ -67,7 +71,10 @@ class AchievementService {
     final achievements = await getUnlockedAchievements();
     final sevenDaysAgo = DateTime.now().subtract(const Duration(days: 7));
 
-    return achievements.where((a) => a.unlockedAt != null && a.unlockedAt!.isAfter(sevenDaysAgo)).toList();
+    return achievements
+        .where(
+            (a) => a.unlockedAt != null && a.unlockedAt!.isAfter(sevenDaysAgo))
+        .toList();
   }
 
   /// Update achievement progress after workout completion
@@ -131,16 +138,22 @@ class AchievementService {
         return _personalStats['streak'] as int;
 
       case AchievementType.totalWorkouts:
-        return (_personalStats['analytics'] as Map<String, dynamic>)['totalWorkouts'] as int;
+        return (_personalStats['analytics']
+            as Map<String, dynamic>)['totalWorkouts'] as int;
 
       case AchievementType.totalTime:
-        return (_personalStats['analytics'] as Map<String, dynamic>)['totalWorkoutTime'] as int;
+        return (_personalStats['analytics']
+            as Map<String, dynamic>)['totalWorkoutTime'] as int;
 
       case AchievementType.completion:
-        return ((_personalStats['analytics'] as Map<String, dynamic>)['averageCompletionRate'] as double).round();
+        return ((_personalStats['analytics']
+                as Map<String, dynamic>)['averageCompletionRate'] as double)
+            .round();
 
       case AchievementType.consistency:
-        return ((_personalStats['analytics'] as Map<String, dynamic>)['workoutConsistency'] as double).round();
+        return ((_personalStats['analytics']
+                as Map<String, dynamic>)['workoutConsistency'] as double)
+            .round();
 
       case AchievementType.personal:
         return await _getPersonalAchievementProgress(achievement);
@@ -149,7 +162,8 @@ class AchievementService {
 
   /// Get progress for personal achievements with detailed tracking
   Future<int> _getPersonalAchievementProgress(Achievement achievement) async {
-    final personalBests = _personalStats['personalBests'] as Map<String, dynamic>;
+    final personalBests =
+        _personalStats['personalBests'] as Map<String, dynamic>;
     final sessions = _personalStats['sessions'] as List<WorkoutSession>;
 
     switch (achievement.id) {
@@ -184,7 +198,8 @@ class AchievementService {
   /// Check if user achieved speed demon (20 sets in under 10 minutes)
   bool _checkSpeedDemonAchievement(List<WorkoutSession> sessions) {
     for (final session in sessions) {
-      if (session.completedSets >= 20 && session.actualWorkoutDurationSeconds <= 600) {
+      if (session.completedSets >= 20 &&
+          session.actualWorkoutDurationSeconds <= 600) {
         return true;
       }
     }
@@ -193,20 +208,26 @@ class AchievementService {
 
   /// Count workouts completed before 7 AM
   int _countEarlyMorningWorkouts(List<WorkoutSession> sessions) {
-    return sessions.where((session) => session.isCompleted && session.startTime.hour < 7).length;
+    return sessions
+        .where((session) => session.isCompleted && session.startTime.hour < 7)
+        .length;
   }
 
   /// Count workouts completed after 10 PM
   int _countLateNightWorkouts(List<WorkoutSession> sessions) {
-    return sessions.where((session) => session.isCompleted && session.startTime.hour >= 22).length;
+    return sessions
+        .where((session) => session.isCompleted && session.startTime.hour >= 22)
+        .length;
   }
 
   /// Count workouts completed on weekends
   int _countWeekendWorkouts(List<WorkoutSession> sessions) {
     final weekendDates = <String>{};
     for (final session in sessions) {
-      if (session.isCompleted && (session.startTime.weekday == 6 || session.startTime.weekday == 7)) {
-        final dateKey = '${session.startTime.year}-${session.startTime.month}-${session.startTime.day}';
+      if (session.isCompleted &&
+          (session.startTime.weekday == 6 || session.startTime.weekday == 7)) {
+        final dateKey =
+            '${session.startTime.year}-${session.startTime.month}-${session.startTime.day}';
         weekendDates.add(dateKey);
       }
     }
@@ -215,8 +236,10 @@ class AchievementService {
 
   /// Count unique presets used
   int _countUniquePresets(List<WorkoutSession> sessions) {
-    final uniquePresets =
-        sessions.where((session) => session.isCompleted && session.presetId != null).map((session) => session.presetId).toSet();
+    final uniquePresets = sessions
+        .where((session) => session.isCompleted && session.presetId != null)
+        .map((session) => session.presetId)
+        .toSet();
     return uniquePresets.length;
   }
 
@@ -232,14 +255,16 @@ class AchievementService {
       debugPrint('🏆 Achievement Unlocked: ${achievement.title}');
       debugPrint('   ${achievement.description}');
       debugPrint('   Tier: ${achievement.tier.name.toUpperCase()}');
-      debugPrint('   Points: ${AchievementDefinitions.getAchievementPoints(achievement)}');
+      debugPrint(
+          '   Points: ${AchievementDefinitions.getAchievementPoints(achievement)}');
     }
   }
 
   /// Get achievement statistics
   Future<Map<String, dynamic>> getAchievementStatistics() async {
     final achievements = await getAllAchievements();
-    final unlockedAchievements = achievements.where((a) => a.isUnlocked).toList();
+    final unlockedAchievements =
+        achievements.where((a) => a.isUnlocked).toList();
 
     final tierCounts = <AchievementTier, int>{};
     final typeCounts = <AchievementType, int>{};
@@ -254,25 +279,30 @@ class AchievementService {
     return {
       'totalAchievements': achievements.length,
       'unlockedAchievements': unlockedAchievements.length,
-      'completionPercentage': (unlockedAchievements.length / achievements.length * 100).round(),
+      'completionPercentage':
+          (unlockedAchievements.length / achievements.length * 100).round(),
       'tierCounts': tierCounts,
       'typeCounts': typeCounts,
       'recentlyUnlocked': (await getRecentlyUnlockedAchievements()).length,
       'totalPoints': totalPoints,
       'totalPossiblePoints': AchievementDefinitions.totalPossiblePoints,
-      'pointsPercentage': (totalPoints / AchievementDefinitions.totalPossiblePoints * 100).round(),
+      'pointsPercentage':
+          (totalPoints / AchievementDefinitions.totalPossiblePoints * 100)
+              .round(),
     };
   }
 
   /// Get next achievement to unlock for motivation
   Future<Achievement?> getNextAchievementToUnlock() async {
     final achievements = await getAllAchievements();
-    final lockedAchievements = achievements.where((a) => !a.isUnlocked).toList();
+    final lockedAchievements =
+        achievements.where((a) => !a.isUnlocked).toList();
 
     if (lockedAchievements.isEmpty) return null;
 
     // Sort by progress percentage (closest to completion first)
-    lockedAchievements.sort((a, b) => b.progressPercentage.compareTo(a.progressPercentage));
+    lockedAchievements
+        .sort((a, b) => b.progressPercentage.compareTo(a.progressPercentage));
 
     return lockedAchievements.first;
   }
@@ -280,7 +310,9 @@ class AchievementService {
   /// Get achievements close to unlocking (above 80% progress)
   Future<List<Achievement>> getAchievementsCloseToUnlocking() async {
     final achievements = await getAllAchievements();
-    return achievements.where((a) => !a.isUnlocked && a.progressPercentage >= 80).toList();
+    return achievements
+        .where((a) => !a.isUnlocked && a.progressPercentage >= 80)
+        .toList();
   }
 
   /// Get user's achievement level based on total points
@@ -319,7 +351,9 @@ class AchievementService {
       'nextLevel': nextLevel,
       'currentPoints': totalPoints,
       'pointsForNext': pointsForNext,
-      'progress': pointsForNext > 0 ? (totalPoints / (totalPoints + pointsForNext) * 100).round() : 100,
+      'progress': pointsForNext > 0
+          ? (totalPoints / (totalPoints + pointsForNext) * 100).round()
+          : 100,
     };
   }
 
@@ -394,10 +428,12 @@ class AchievementUnlockedDialog extends StatefulWidget {
   });
 
   @override
-  State<AchievementUnlockedDialog> createState() => _AchievementUnlockedDialogState();
+  State<AchievementUnlockedDialog> createState() =>
+      _AchievementUnlockedDialogState();
 }
 
-class _AchievementUnlockedDialogState extends State<AchievementUnlockedDialog> with SingleTickerProviderStateMixin {
+class _AchievementUnlockedDialogState extends State<AchievementUnlockedDialog>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
   late Animation<double> _rotationAnimation;
@@ -452,12 +488,12 @@ class _AchievementUnlockedDialogState extends State<AchievementUnlockedDialog> w
                   ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: widget.achievement.color.withOpacity(0.5),
+                    color: widget.achievement.color.withValues(alpha: 0.5),
                     width: 2,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: widget.achievement.color.withOpacity(0.2),
+                      color: widget.achievement.color.withValues(alpha: 0.2),
                       blurRadius: 20,
                       spreadRadius: 5,
                     ),
@@ -471,7 +507,7 @@ class _AchievementUnlockedDialogState extends State<AchievementUnlockedDialog> w
                       width: 80,
                       height: 80,
                       decoration: BoxDecoration(
-                        color: widget.achievement.color.withOpacity(0.2),
+                        color: widget.achievement.color.withValues(alpha: 0.2),
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: widget.achievement.color,
@@ -513,7 +549,7 @@ class _AchievementUnlockedDialogState extends State<AchievementUnlockedDialog> w
                     Text(
                       widget.achievement.description,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.8),
+                        color: Colors.white.withValues(alpha: 0.8),
                         fontSize: 16,
                       ),
                       textAlign: TextAlign.center,

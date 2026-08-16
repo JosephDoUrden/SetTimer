@@ -51,7 +51,7 @@ class WorkoutSessionDetailView extends StatelessWidget {
         color: const Color(0xFF1A1A1A),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: _getStatusColor(session.status).withOpacity(0.3),
+          color: _getStatusColor(session.status).withValues(alpha: 0.3),
           width: 2,
         ),
       ),
@@ -293,7 +293,7 @@ class WorkoutSessionDetailView extends StatelessWidget {
         color: const Color(0xFF1A1A1A),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: color.withOpacity(0.3),
+          color: color.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -327,7 +327,7 @@ class WorkoutSessionDetailView extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: _getStatusColor(status).withOpacity(0.2),
+        color: _getStatusColor(status).withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: _getStatusColor(status),

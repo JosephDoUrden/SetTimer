@@ -13,10 +13,12 @@ class AchievementNotificationWidget extends StatefulWidget {
   });
 
   @override
-  State<AchievementNotificationWidget> createState() => _AchievementNotificationWidgetState();
+  State<AchievementNotificationWidget> createState() =>
+      _AchievementNotificationWidgetState();
 }
 
-class _AchievementNotificationWidgetState extends State<AchievementNotificationWidget> with TickerProviderStateMixin {
+class _AchievementNotificationWidgetState
+    extends State<AchievementNotificationWidget> with TickerProviderStateMixin {
   late AnimationController _slideController;
   late AnimationController _scaleController;
   late Animation<Offset> _slideAnimation;
@@ -114,8 +116,8 @@ class _AchievementNotificationWidgetState extends State<AchievementNotificationW
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            widget.achievement.color.withOpacity(0.9),
-            widget.achievement.color.withOpacity(0.7),
+            widget.achievement.color.withValues(alpha: 0.9),
+            widget.achievement.color.withValues(alpha: 0.7),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -123,12 +125,12 @@ class _AchievementNotificationWidgetState extends State<AchievementNotificationW
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: widget.achievement.color.withOpacity(0.3),
+            color: widget.achievement.color.withValues(alpha: 0.3),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 10,
             offset: const Offset(0, 5),
           ),
@@ -142,10 +144,10 @@ class _AchievementNotificationWidgetState extends State<AchievementNotificationW
             height: 60,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.white.withOpacity(0.2),
+              color: Colors.white.withValues(alpha: 0.2),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.white.withOpacity(0.3),
+                  color: Colors.white.withValues(alpha: 0.3),
                   blurRadius: 10,
                   spreadRadius: 2,
                 ),
@@ -169,7 +171,7 @@ class _AchievementNotificationWidgetState extends State<AchievementNotificationW
                     Text(
                       '🏆 Achievement Unlocked!',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.9),
+                        color: Colors.white.withValues(alpha: 0.9),
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),
@@ -191,7 +193,7 @@ class _AchievementNotificationWidgetState extends State<AchievementNotificationW
                 Text(
                   widget.achievement.description,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 14,
                   ),
                 ),
@@ -199,7 +201,7 @@ class _AchievementNotificationWidgetState extends State<AchievementNotificationW
                 Text(
                   '+${AchievementDefinitions.getAchievementPoints(widget.achievement)} points',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.8),
+                    color: Colors.white.withValues(alpha: 0.8),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -214,12 +216,12 @@ class _AchievementNotificationWidgetState extends State<AchievementNotificationW
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
               ),
               child: Icon(
                 Icons.close,
                 size: 16,
-                color: Colors.white.withOpacity(0.8),
+                color: Colors.white.withValues(alpha: 0.8),
               ),
             ),
           ),
@@ -254,14 +256,16 @@ class _AchievementNotificationWidgetState extends State<AchievementNotificationW
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: tierColor.withOpacity(0.9),
+        color: tierColor.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white.withOpacity(0.3)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
       ),
       child: Text(
         tierText.toUpperCase(),
         style: TextStyle(
-          color: tierColor.computeLuminance() > 0.5 ? Colors.black87 : Colors.white,
+          color: tierColor.computeLuminance() > 0.5
+              ? Colors.black87
+              : Colors.white,
           fontSize: 10,
           fontWeight: FontWeight.bold,
         ),
